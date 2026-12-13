@@ -107,27 +107,8 @@
         </div>
       </div>
 
-      <!-- Right Controls: Page Switcher, Language, Track Order, Cart -->
+      <!-- Right Controls: Language, Track Order, Cart -->
       <div class="flex items-center gap-2 flex-wrap">
-        <!-- Two-Page Switcher -->
-        <div class="inline-flex rounded-xl bg-white/10 p-0.5 border border-white/15">
-          <button
-            id="pagePublicBtn"
-            type="button"
-            class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer bg-gradient-to-r from-goldAmber to-warmAmber text-midnightNav shadow"
-            data-i18n="pagePublic"
-          >
-            Public Shopper
-          </button>
-          <button
-            id="pageAdminBtn"
-            type="button"
-            class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer text-slate-200 hover:text-white"
-            data-i18n="pageAdmin"
-          >
-            Admin Handle
-          </button>
-        </div>
 
         <!-- Language Switcher -->
         <button
@@ -264,12 +245,6 @@
             </div>
           </div>
 
-          <div class="pt-1 flex items-center justify-between gap-2 text-xs">
-            <span class="text-slate-600 font-semibold" data-i18n="vendorPrompt">Have a shop in Moulvibazar?</span>
-            <button id="switchToAdminFromHeroBtn" type="button" class="font-extrabold text-promoRose hover:underline cursor-pointer" data-i18n="openAdminHandle">
-              Open Admin Handle →
-            </button>
-          </div>
         </div>
       </div>
     </section>
@@ -336,9 +311,6 @@
             Multi-vendor marketplace sellers fulfilling orders across Moulvibazar upazilas.
           </p>
         </div>
-        <button id="goAdminStoresBtn" type="button" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-royalSapphire to-vibrantTeal text-white text-xs font-extrabold shadow cursor-pointer">
-          Manage Stores &amp; Payouts
-        </button>
       </div>
       <div id="partnerStoresGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
     </section>
@@ -347,236 +319,36 @@
   <!-- ===================================================================== -->
   <!-- PAGE 2: ADMIN HANDLE CONSOLE                                          -->
   <!-- ===================================================================== -->
-  <section id="adminHandlePage" class="hidden max-w-7xl mx-auto px-3 sm:px-6 py-6 space-y-6">
-    <!-- Admin Header Banner -->
-    <div class="rounded-3xl bg-gradient-to-r from-midnightNav via-indigo-950 to-royalSapphire text-white p-5 sm:p-7 shadow-xl flex flex-wrap items-center justify-between gap-4">
-      <div class="space-y-1">
-        <span class="inline-block px-3 py-0.5 rounded-full bg-goldAmber text-midnightNav text-[11px] font-black uppercase">
-          Admin Handle Console
-        </span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold" data-i18n="adminTitle">
-          Marketplace Operations, Vendors, Orders &amp; SHA-256 Ledger
-        </h2>
-        <p class="text-xs sm:text-sm text-cyan-100/90" data-i18n="adminSubtitle">
-          Create or edit products with AI Studio visuals, onboard local stores (8% commission / 92% net payout), progress 5-stage deliveries, and verify ledger integrity.
-        </p>
-      </div>
-      <div class="flex items-center gap-2">
-        <button id="backToShopperBtn" type="button" class="px-4 py-2.5 rounded-xl bg-goldAmber text-midnightNav text-xs font-black shadow cursor-pointer">
-          ← Back to Public Shopper
-        </button>
-        <button id="resetDemoDataBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold text-white cursor-pointer">
-          Reset Demo Data
-        </button>
-      </div>
-    </div>
-
-    <!-- Admin KPI Cards -->
-    <div id="adminKpiGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 tabular-bdt"></div>
-
-    <!-- Add / Edit Product & AI Studio Preview -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-      <form id="productForm" class="lg:col-span-8 bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200 space-y-4">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-          <h3 id="productFormTitle" class="text-base sm:text-lg font-extrabold text-midnightNav">
-            Add New Product to Catalog
-          </h3>
-          <button id="cancelEditProductBtn" type="button" class="hidden text-xs font-extrabold text-promoRose hover:underline cursor-pointer">
-            Cancel Edit
-          </button>
+  <div id="adminConsoleMount"></div>
+  <template id="adminSignInTemplate">
+    <main class="max-w-lg mx-auto px-4 py-12 sm:py-20">
+      <section class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl">
+        <div class="space-y-2 bg-gradient-to-br from-midnightNav via-royalSapphire to-vibrantTeal p-6 sm:p-8 text-white">
+          <p class="text-[11px] uppercase tracking-widest font-black text-amber-200">AmaZun · Private access</p>
+          <h1 id="adminAuthTitle" class="text-2xl font-extrabold">Admin sign-in</h1>
+          <p id="adminAuthHint" class="text-sm text-cyan-50">Use your authorized email to manage the marketplace.</p>
         </div>
-
-        <input type="hidden" id="editProductId" />
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Product Name (English) *</label>
-            <input id="prodNameEn" type="text" required placeholder="e.g., Sylheti Handloom Gamcha Set" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royalSapphire" />
+        <form id="adminAuthForm" class="space-y-4 p-6 sm:p-8">
+          <label id="adminEmailGroup" class="block text-sm font-bold text-slate-800">
+            Email address
+            <input id="adminEmail" type="email" autocomplete="username" required class="mt-1 block w-full rounded-xl border border-slate-300 p-3" />
+          </label>
+          <label id="adminPasswordGroup" class="block text-sm font-bold text-slate-800">
+            Password
+            <input id="adminPassword" type="password" autocomplete="current-password" required class="mt-1 block w-full rounded-xl border border-slate-300 p-3" />
+          </label>
+          <p id="adminAuthStatus" class="text-sm font-semibold text-slate-700" role="status"></p>
+          <button id="adminAuthSubmit" type="submit" class="w-full rounded-xl bg-royalSapphire p-3 text-sm font-extrabold text-white hover:brightness-110 disabled:opacity-60">Sign in</button>
+          <div class="flex flex-wrap justify-between gap-3 text-xs font-extrabold text-royalSapphire">
+            <button id="adminAuthSetup" type="button" class="hover:underline">First-time setup</button>
+            <button id="adminAuthRecovery" type="button" class="hover:underline">Forgot password?</button>
+            <button id="adminAuthBack" type="button" class="hidden hover:underline">Back to sign-in</button>
+            <a href="/" class="text-slate-700 hover:underline">Back to shop</a>
           </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Product Name (Bangla)</label>
-            <input id="prodNameBn" type="text" placeholder="যেমন: সিলেটি তাঁতের গামছা সেট" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royalSapphire" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Department *</label>
-            <select id="prodCategory" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-bold text-midnightNav focus:outline-none cursor-pointer">
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Vendor Store *</label>
-            <select id="prodStore" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-bold text-midnightNav focus:outline-none cursor-pointer">
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">AI Studio Seed *</label>
-            <div class="flex gap-1.5">
-              <input id="prodSeed" type="number" min="1" max="999999" value="505" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold tabular-bdt focus:outline-none focus:border-royalSapphire" />
-              <button id="formRandomSeedBtn" type="button" title="Randomize Seed" class="px-2.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-midnightNav text-xs font-black cursor-pointer">
-                ↻
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 tabular-bdt">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Price (৳ BDT) *</label>
-            <input id="prodPrice" type="number" min="10" step="1" required placeholder="450" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-royalSapphire" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Stock Qty *</label>
-            <input id="prodStock" type="number" min="0" step="1" required placeholder="25" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-royalSapphire" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Rating (1.0 - 5.0)</label>
-            <input id="prodRating" type="number" min="1" max="5" step="0.1" value="4.8" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-royalSapphire" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Product Description</label>
-          <textarea id="prodDesc" rows="2" placeholder="Describe quality, origin, dimensions, or usage details..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royalSapphire"></textarea>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <div id="commissionPreviewText" class="text-xs font-bold text-emerald-700 tabular-bdt">
-            Commission (8%): ৳36 • Net Seller Payout (92%): ৳414
-          </div>
-          <button id="saveProductBtn" type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-royalSapphire to-vibrantTeal hover:brightness-105 text-white text-xs sm:text-sm font-extrabold shadow-lg cursor-pointer">
-            Save Product to Marketplace
-          </button>
-        </div>
-      </form>
-
-      <!-- Live AI Studio Preview Card -->
-      <div class="lg:col-span-4 bg-white rounded-3xl p-5 shadow-md border border-slate-200 flex flex-col justify-between space-y-3">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-black uppercase tracking-wider text-berryPop">AI Studio Live Preview</span>
-          <button id="previewRegenAiBtn" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-extrabold cursor-pointer">
-            ↻ Regen AI
-          </button>
-        </div>
-        <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-900">
-          <img id="formAiPreviewImg" src="" alt="AI Studio Product Preview" class="w-full h-48 object-cover" />
-        </div>
-        <p id="formAiPromptPreview" class="text-[11px] text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-200 leading-relaxed"></p>
-      </div>
-    </div>
-
-    <!-- Product Inventory Table -->
-    <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h3 class="text-base sm:text-lg font-extrabold text-midnightNav">Product Catalog &amp; AI Art Inventory</h3>
-        <span id="adminProductCount" class="text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100 text-slate-700 tabular-bdt">0 products</span>
-      </div>
-      <div class="overflow-x-auto custom-scroll">
-        <table class="w-full text-left border-collapse text-xs sm:text-sm tabular-bdt">
-          <thead>
-            <tr class="border-b border-slate-200 text-slate-500 text-xs uppercase">
-              <th class="py-2.5 pr-3">Art</th>
-              <th class="py-2.5 px-3">Product</th>
-              <th class="py-2.5 px-3">Department</th>
-              <th class="py-2.5 px-3">Vendor Store</th>
-              <th class="py-2.5 px-3">Price</th>
-              <th class="py-2.5 px-3">Stock</th>
-              <th class="py-2.5 px-3">8% / 92% Split</th>
-              <th class="py-2.5 pl-3 text-right">Actions</th>
-            </tr>
-          </thead>
-          <tbody id="adminProductsTbody" class="divide-y divide-slate-100"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- Multi-Vendor Store Onboarding & Payout Ledger -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-      <form id="vendorForm" class="lg:col-span-5 bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200 space-y-3.5">
-        <h3 class="text-base sm:text-lg font-extrabold text-midnightNav border-b border-slate-100 pb-2.5">
-          Onboard New Local Store
-        </h3>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Store Name (English) *</label>
-          <input id="vendorNameEn" type="text" required placeholder="e.g., Srimangal Tea & Craft Emporium" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royalSapphire" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Store Name (Bangla)</label>
-          <input id="vendorNameBn" type="text" placeholder="যেমন: শ্রীমঙ্গল চা ও ক্রাফট এম্পোরিয়াম" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royalSapphire" />
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Owner Name *</label>
-            <input id="vendorOwner" type="text" required placeholder="Rafiqul Islam" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royalSapphire" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Phone Number *</label>
-            <input id="vendorPhone" type="text" required placeholder="01711-000000" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royalSapphire" />
-          </div>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Upazila *</label>
-            <select id="vendorUpazila" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold text-midnightNav focus:outline-none cursor-pointer">
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Primary Department *</label>
-            <select id="vendorSpecialty" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold text-midnightNav focus:outline-none cursor-pointer">
-            </select>
-          </div>
-        </div>
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-berryPop to-promoRose text-white text-xs sm:text-sm font-extrabold shadow cursor-pointer">
-          Register Partner Store (8% Commission)
-        </button>
-      </form>
-
-      <div class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200 space-y-3.5">
-        <h3 class="text-base sm:text-lg font-extrabold text-midnightNav border-b border-slate-100 pb-2.5">
-          Partner Stores &amp; Seller Payout Summary (92% Net)
-        </h3>
-        <div id="adminStoresList" class="space-y-2.5 max-h-[360px] overflow-y-auto custom-scroll pr-1 tabular-bdt"></div>
-      </div>
-    </div>
-
-    <!-- Upazila Delivery Zone Fee Manager -->
-    <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h3 class="text-base sm:text-lg font-extrabold text-midnightNav">Moulvibazar Upazila Delivery Zones &amp; Fees</h3>
-        <span class="text-xs font-semibold text-slate-500">Changes update Public Shopper fees &amp; ETAs immediately</span>
-      </div>
-      <div id="adminZonesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 tabular-bdt"></div>
-    </div>
-
-    <!-- 5-Stage Order Dispatch Console -->
-    <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h3 class="text-base sm:text-lg font-extrabold text-midnightNav">5-Stage Order Dispatch Console</h3>
-        <span id="adminOrderCount" class="text-xs font-extrabold px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 tabular-bdt">0 orders</span>
-      </div>
-      <div id="adminOrdersList" class="space-y-3 tabular-bdt"></div>
-    </div>
-
-    <!-- Web Crypto SHA-256 Ledger Integrity Verification -->
-    <div class="bg-midnightNav text-white rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <span class="text-[11px] font-black uppercase tracking-wider text-goldAmber">Web Crypto Ledger Security</span>
-          <h3 class="text-lg font-extrabold">SHA-256 State &amp; Transaction Integrity Check</h3>
-        </div>
-        <button id="verifySha256Btn" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-goldAmber to-amber-300 text-midnightNav text-xs font-black shadow cursor-pointer">
-          Verify SHA-256 Digest
-        </button>
-      </div>
-      <div class="bg-white/10 rounded-2xl p-3.5 border border-white/15 space-y-1.5">
-        <div class="text-[11px] text-cyan-200 font-bold">Current SHA-256 Digest:</div>
-        <code id="sha256DigestDisplay" class="block text-xs text-emerald-300 break-all font-mono">Computing SHA-256...</code>
-      </div>
-      <div id="sha256VerifyStatus" class="text-xs font-bold text-emerald-300"></div>
-      <div id="ledgerEntriesList" class="space-y-1.5 max-h-48 overflow-y-auto custom-scroll text-xs font-mono tabular-bdt"></div>
-    </div>
-  </section>
+        </form>
+      </section>
+    </main>
+  </template>
 
   <!-- Footer -->
   <footer class="mt-12 bg-midnightNav text-slate-300 border-t border-white/10">
@@ -612,14 +384,11 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 p-5">
         <div class="sm:col-span-6 space-y-2.5">
-          <img id="qvImage" src="" alt="Product Visual" class="w-full h-56 object-cover rounded-2xl border border-slate-200 bg-slate-900" />
-          <div class="flex items-center justify-between gap-2">
-            <span id="qvSeedLabel" class="text-[11px] font-mono font-bold text-slate-500">Seed #101</span>
-            <button id="qvRegenAiBtn" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-extrabold cursor-pointer">
-              ↻ Regen AI
-            </button>
+          <img id="qvImage" alt="Product Visual" class="w-full h-56 object-cover rounded-2xl border border-slate-200 bg-slate-900" />
+          <div id="qvVideoWrap" class="hidden space-y-1.5">
+            <p class="text-xs font-extrabold text-slate-700">Product video</p>
+            <video id="qvVideo" controls playsinline preload="none" aria-label="Product video" class="w-full max-h-56 rounded-xl bg-slate-900"></video>
           </div>
-          <p id="qvAiPrompt" class="text-[11px] text-slate-500 bg-slate-50 p-2 rounded-xl border border-slate-200 leading-snug"></p>
         </div>
 
         <div class="sm:col-span-6 flex flex-col justify-between space-y-3">
@@ -986,8 +755,6 @@
         en: {
           brandTagline: 'Sylhet & Moulvibazar Multi-Vendor Marketplace',
           deliverTo: 'Deliver to',
-          pagePublic: 'Public Shopper',
-          pageAdmin: 'Admin Handle',
           trackOrder: 'Track Order',
           cartLabel: 'Cart',
           heroBadge: 'Moulvibazar Express',
@@ -999,8 +766,6 @@
           selectUpazila: 'Select Delivery Upazila / Zone',
           deliveryFeeLabel: 'Delivery Fee',
           paymentModesLabel: 'Payments',
-          vendorPrompt: 'Have a shop in Moulvibazar?',
-          openAdminHandle: 'Open Admin Handle →',
           departmentsHeading: 'Shop by Department',
           sellerFilterLabel: 'Seller Store:',
           sortLabel: 'Sort:',
@@ -1010,13 +775,11 @@
           partnerStoresSub: 'Multi-vendor marketplace sellers fulfilling orders across Moulvibazar upazilas.',
           cartDrawerTitle: 'Shopping Bag & Checkout',
           adminTitle: 'Marketplace Operations, Vendors, Orders & SHA-256 Ledger',
-          adminSubtitle: 'Create or edit products with AI Studio visuals, onboard local stores (8% commission / 92% net payout), progress 5-stage deliveries, and verify ledger integrity.'
+          adminSubtitle: 'Publish products with photos and videos, onboard local stores, and manage this browser’s demo orders and ledger.'
         },
         bn: {
           brandTagline: 'সিলেট ও মৌলভীবাজার মাল্টি-ভেন্ডর মার্কেটপ্লেস',
           deliverTo: 'ডেলিভারি জোন',
-          pagePublic: 'পাবলিক শপার',
-          pageAdmin: 'অ্যাডমিন হ্যান্ডেল',
           trackOrder: 'অর্ডার ট্র্যাক',
           cartLabel: 'কার্ট',
           heroBadge: 'মৌলভীবাজার এক্সপ্রেস',
@@ -1028,8 +791,6 @@
           selectUpazila: 'ডেলিভারি উপজেলা / জোন নির্বাচন করুন',
           deliveryFeeLabel: 'ডেলিভারি চার্জ',
           paymentModesLabel: 'পেমেন্ট মাধ্যম',
-          vendorPrompt: 'মৌলভীবাজারে আপনার দোকান আছে?',
-          openAdminHandle: 'অ্যাডমিন হ্যান্ডেল খুলুন →',
           departmentsHeading: 'বিভাগ অনুযায়ী কেনাকাটা',
           sellerFilterLabel: 'সেলার স্টোর:',
           sortLabel: 'সাজান:',
@@ -1039,7 +800,7 @@
           partnerStoresSub: 'মৌলভীবাজারের বিভিন্ন উপজেলায় পণ্য সরবরাহকারী স্থানীয় সেলারগণ।',
           cartDrawerTitle: 'শপিং ব্যাগ ও চেকআউট',
           adminTitle: 'মার্কেটপ্লেস অপারেশন, সেলার, অর্ডার ও SHA-256 লেজার',
-          adminSubtitle: 'এআই স্টুডিও ছবিসহ পণ্য তৈরি/এডিট করুন, নতুন স্টোর যুক্ত করুন (৮% কমিশন / ৯২% সেলার পেআউট), ৫ ধাপে ডেলিভারি আপডেট করুন এবং লেজার যাচাই করুন।'
+          adminSubtitle: 'ছবি ও ভিডিওসহ পণ্য প্রকাশ করুন, নতুন স্টোর যুক্ত করুন এবং এই ব্রাউজারের ডেমো অর্ডার ও লেজার পরিচালনা করুন।'
         }
       };
 
@@ -1132,8 +893,8 @@
         const cx = Math.round(135 + rand() * 130);
         const cy = Math.round(115 + rand() * 75);
         const radius = Math.round(52 + rand() * 30);
-        const categoryText = String(product.category || 'AmaZun').replace(/&/g, 'and').slice(0, 24);
-        const titleText = String(product.nameEn || 'Moulvibazar Item').replace(/&/g, 'and').slice(0, 32);
+        const categoryText = escapeHtml(String(product.category || 'AmaZun').slice(0, 24));
+        const titleText = escapeHtml(String(product.nameEn || 'Moulvibazar Item').slice(0, 32));
         const motif = renderCategoryStudioMotif(product.category, pal, rand);
 
         const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
@@ -1161,11 +922,7 @@
       }
 
       function createDefaultState() {
-        const products = DEFAULT_PRODUCTS.map((p) => ({
-          ...p,
-          image: generateAiStudioArt(p),
-          aiPrompt: buildAiPromptForProduct(p)
-        }));
+        const products = DEFAULT_PRODUCTS.map(withListingImage);
 
         const sampleOrder = {
           orderId: 'AZM-1001',
@@ -1235,7 +992,9 @@
             storeId: p.storeId,
             price: p.price,
             stock: p.stock,
-            seed: p.seed
+            seed: p.seed,
+            photo: p.photo || '',
+            video: p.video || ''
           })),
           orders: stateObj.orders,
           ledger: stateObj.ledger
@@ -1248,42 +1007,49 @@
       }
 
       let state = createDefaultState();
-      let activeQuickViewId = null;
+      let adminSession;
 
       async function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) {
-            state = createDefaultState();
-            state.lastSha256 = await computeStateSha256(state);
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            return;
-          }
+          if (!raw) return;
           const parsed = JSON.parse(raw);
           const fallback = createDefaultState();
           state = {
             ...fallback,
             ...parsed,
+            page: 'public',
             zones: Array.isArray(parsed.zones) && parsed.zones.length ? parsed.zones : fallback.zones,
-            stores: Array.isArray(parsed.stores) && parsed.stores.length ? parsed.stores : fallback.stores,
-            products: Array.isArray(parsed.products) && parsed.products.length ? parsed.products : fallback.products,
+            stores: fallback.stores,
+            products: fallback.products,
             cart: Array.isArray(parsed.cart) ? parsed.cart : [],
             orders: Array.isArray(parsed.orders) ? parsed.orders : fallback.orders,
             ledger: Array.isArray(parsed.ledger) ? parsed.ledger : fallback.ledger
           };
-          state.products = state.products.map((p) => ({
-            ...p,
-            seed: p.seed || 101,
-            aiPrompt: p.aiPrompt || buildAiPromptForProduct(p),
-            image: p.image || generateAiStudioArt(p)
-          }));
-          if (!state.lastSha256) {
-            state.lastSha256 = await computeStateSha256(state);
-          }
         } catch (err) {
           console.error('Error loading state:', err);
           state = createDefaultState();
-          state.lastSha256 = await computeStateSha256(state);
+        }
+      }
+
+      function withListingImage(product) {
+        return { ...product, image: product.photo || generateAiStudioArt(product) };
+      }
+
+      async function loadCatalog(privateView = false) {
+        try {
+          const response = await fetch(privateView ? '/api/catalog?admin=1' : '/api/catalog', { signal: AbortSignal.timeout(8000) });
+          if (!response.ok) throw new Error('Catalog unavailable');
+          const shared = await response.json();
+          const updated = new Set(shared.products.map(product => product.id));
+          state.products = [...shared.products.filter(product => !product.deleted), ...DEFAULT_PRODUCTS.filter(product => !updated.has(product.id))].map(withListingImage);
+          state.stores = [...DEFAULT_STORES, ...shared.stores];
+          await saveState();
+          return true;
+        } catch {
+          if (privateView) throw new Error('The shared catalog could not be loaded. Please try again.');
+          showToast('Shared catalog unavailable. Showing sample listings.');
+          return false;
         }
       }
 
@@ -1292,7 +1058,7 @@
           if (recomputeDigest) {
             state.lastSha256 = await computeStateSha256(state);
           }
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state, page: 'public', products: undefined, stores: undefined }));
         } catch (err) {
           console.error('Error saving state:', err);
         }
@@ -1301,6 +1067,10 @@
       function formatBDT(amount) {
         const num = Number(amount) || 0;
         return '৳' + num.toLocaleString('en-US');
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
       }
 
       function showToast(msg) {
@@ -1342,27 +1112,120 @@
         document.getElementById('langToggleBtn').textContent = state.lang === 'bn' ? 'EN / বাংলা' : 'বাংলা / EN';
       }
 
-      function setPage(pageName) {
-        state.page = pageName === 'admin' ? 'admin' : 'public';
-        const isAdmin = state.page === 'admin';
+      async function openAdminConsole() {
+        const response = await fetch('/api/admin', { cache: 'no-store' });
+        if (response.status === 403) return false;
+        if (!response.ok) throw new Error('The admin console is temporarily unavailable.');
+        const markup = await response.text();
+        await loadCatalog(true);
+        document.getElementById('adminConsoleMount').innerHTML = markup;
+        state.page = 'admin';
+        bindAdminEvents();
+        renderAdminConsole();
+        return true;
+      }
 
-        document.getElementById('publicShopperPage').classList.toggle('hidden', isAdmin);
-        document.getElementById('adminHandlePage').classList.toggle('hidden', !isAdmin);
-        document.getElementById('shopSubNav').classList.toggle('hidden', isAdmin);
+      function showAdminSignIn(mode = 'login', callbackToken = '', message = '') {
+        state.page = 'public';
+        const mount = document.getElementById('adminConsoleMount');
+        mount.replaceChildren(document.getElementById('adminSignInTemplate').content.cloneNode(true));
+        const authForm = document.getElementById('adminAuthForm');
+        const status = document.getElementById('adminAuthStatus');
+        const email = document.getElementById('adminEmail');
+        const password = document.getElementById('adminPassword');
+        const submit = document.getElementById('adminAuthSubmit');
+        const emailNeeded = ['login', 'setup', 'recovery'].includes(mode);
+        const passwordNeeded = mode !== 'recovery';
+        const [title, hint, action] = {
+          login: ['Admin sign-in', 'Use your authorized email to manage the marketplace.', 'Sign in'],
+          setup: ['Set up admin access', 'Enter your authorized email and choose a password. Confirm your email before signing in.', 'Send confirmation email'],
+          recovery: ['Reset your password', 'Request a reset link for your authorized email.', 'Send reset link'],
+          reset: ['Choose a new password', 'Choose a password with at least 8 characters.', 'Save password'],
+          invite: ['Accept admin invitation', 'Choose a password with at least 8 characters.', 'Set password'],
+        }[mode];
+        document.getElementById('adminAuthTitle').textContent = title;
+        document.getElementById('adminAuthHint').textContent = hint;
+        document.getElementById('adminEmailGroup').classList.toggle('hidden', !emailNeeded);
+        document.getElementById('adminPasswordGroup').classList.toggle('hidden', !passwordNeeded);
+        email.required = emailNeeded;
+        password.required = passwordNeeded;
+        password.minLength = mode === 'login' ? 0 : 8;
+        password.autocomplete = mode === 'login' ? 'current-password' : 'new-password';
+        status.textContent = message;
+        submit.textContent = action;
+        const setup = document.getElementById('adminAuthSetup');
+        const recovery = document.getElementById('adminAuthRecovery');
+        const back = document.getElementById('adminAuthBack');
+        setup.classList.toggle('hidden', mode !== 'login');
+        recovery.classList.toggle('hidden', mode !== 'login');
+        back.classList.toggle('hidden', mode === 'login');
+        setup.onclick = () => showAdminSignIn('setup');
+        recovery.onclick = () => showAdminSignIn('recovery');
+        back.onclick = () => showAdminSignIn();
+        authForm.addEventListener('submit', async event => {
+          event.preventDefault();
+          submit.disabled = true;
+          status.textContent = '';
+          try {
+            if (mode === 'setup') {
+              await adminSession.signup(email.value.trim(), password.value);
+              showAdminSignIn('login', '', 'Check your inbox to confirm your email, then sign in.');
+            } else if (mode === 'recovery') {
+              await adminSession.requestPasswordRecovery(email.value.trim());
+              showAdminSignIn('login', '', 'If that account exists, a reset link is on its way.');
+            } else {
+              if (mode === 'reset') await adminSession.updateUser({ password: password.value });
+              else if (mode === 'invite') await adminSession.acceptInvite(callbackToken, password.value);
+              else await adminSession.login(email.value.trim(), password.value);
+              if (!(await openAdminConsole())) {
+                await adminSession.logout();
+                status.textContent = 'Admin access requires the authorized email and a confirmed account.';
+              }
+            }
+          } catch {
+            status.textContent = mode === 'login'
+              ? 'Sign-in failed. Check your email, password and email confirmation.'
+              : 'Could not complete that request. Check your details and try again.';
+          } finally {
+            password.value = '';
+            submit.disabled = false;
+          }
+        });
+      }
 
-        const pubBtn = document.getElementById('pagePublicBtn');
-        const admBtn = document.getElementById('pageAdminBtn');
-
-        if (isAdmin) {
-          admBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer bg-gradient-to-r from-goldAmber to-warmAmber text-midnightNav shadow';
-          pubBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer text-slate-200 hover:text-white';
-          renderAdminConsole();
-        } else {
-          pubBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer bg-gradient-to-r from-goldAmber to-warmAmber text-midnightNav shadow';
-          admBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer text-slate-200 hover:text-white';
-          renderShopperView();
+      async function startAdmin() {
+        document.getElementById('publicShopperPage').classList.add('hidden');
+        document.getElementById('shopSubNav').classList.add('hidden');
+        ['headerZoneSelect', 'openCartBtn', 'openTrackerBtn'].forEach(id => document.getElementById(id).disabled = true);
+        document.title = 'Private admin | AmaZun';
+        showAdminSignIn();
+        document.getElementById('adminAuthForm').inert = true;
+        try {
+          adminSession = await import('/admin-session.js');
+          const callback = await adminSession.handleAuthCallback();
+          if (location.pathname !== '/admin') history.replaceState(null, '', '/admin');
+          if (callback?.type === 'recovery') return showAdminSignIn('reset');
+          if (callback?.type === 'invite') return showAdminSignIn('invite', callback.token);
+          if (!(await adminSession.getUser()) || !(await openAdminConsole())) showAdminSignIn();
+        } catch {
+          showAdminSignIn('login', '', 'Could not open admin access. Reload or request a new email link.');
         }
-        saveState(false);
+      }
+
+      async function catalogRequest(url, options) {
+        const response = await fetch(url, options);
+        const result = await response.json().catch(() => ({}));
+        if (response.status === 403) {
+          showAdminSignIn('login', '', 'Your session ended. Sign in again.');
+        }
+        if (!response.ok) throw new Error(result.error || 'Could not save. Please try again.');
+        return result;
+      }
+
+      function writeCatalog(action, details) {
+        return catalogRequest('/api/admin', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...details, action }),
+        });
       }
 
       function renderZoneSelectors() {
@@ -1440,7 +1303,7 @@
         html += state.stores
           .map((s) => {
             const sName = state.lang === 'bn' ? s.nameBn : s.nameEn;
-            return `<option value="${s.id}" ${s.id === state.selectedStoreId ? 'selected' : ''}>${sName} (${s.upazila})</option>`;
+            return `<option value="${escapeHtml(s.id)}" ${s.id === state.selectedStoreId ? 'selected' : ''}>${escapeHtml(sName)} (${escapeHtml(s.upazila)})</option>`;
           })
           .join('');
         document.getElementById('storeFilterSelect').innerHTML = html;
@@ -1495,22 +1358,16 @@
               <div>
                 <div class="relative bg-slate-900 overflow-hidden">
                   <img
-                    src="${p.image}"
-                    alt="${title}"
+                    src="${escapeHtml(p.image)}"
+                    alt="${escapeHtml(title)}"
+                    loading="lazy"
                     class="qv-trigger w-full h-48 object-cover cursor-pointer group-hover:scale-[1.03] transition duration-300"
-                    data-id="${p.id}"
+                    data-id="${escapeHtml(p.id)}"
                   />
                   <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold shadow ${catMeta.badge}">
                     ${catLabel}
                   </span>
-                  <button
-                    type="button"
-                    data-regen-id="${p.id}"
-                    title="Regenerate AI Studio Visual"
-                    class="regen-prod-art-btn absolute top-2.5 right-2.5 px-2 py-1 rounded-lg bg-midnightNav/85 hover:bg-midnightNav text-goldAmber text-[11px] font-black shadow cursor-pointer"
-                  >
-                    ↻ Regen AI
-                  </button>
+                  ${p.video ? `<button type="button" data-id="${escapeHtml(p.id)}" class="qv-trigger absolute top-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-midnightNav/90 text-white text-[11px] font-black shadow">▶ ${state.lang === 'bn' ? 'ভিডিও' : 'Video'}</button>` : ''}
                 </div>
 
                 <div class="p-4 space-y-1.5">
@@ -1521,12 +1378,12 @@
                     </span>
                   </div>
 
-                  <h3 class="qv-trigger text-sm sm:text-base font-extrabold text-midnightNav hover:text-royalSapphire cursor-pointer leading-snug line-clamp-2" data-id="${p.id}">
-                    ${title}
+                  <h3 class="qv-trigger text-sm sm:text-base font-extrabold text-midnightNav hover:text-royalSapphire cursor-pointer leading-snug line-clamp-2" data-id="${escapeHtml(p.id)}">
+                    ${escapeHtml(title)}
                   </h3>
 
                   <p class="text-xs font-semibold text-royalSapphire truncate">
-                    Sold by ${storeName} • ${store ? store.upazila : 'Moulvibazar'}
+                    Sold by ${escapeHtml(storeName)} • ${escapeHtml(store ? store.upazila : 'Moulvibazar')}
                   </p>
                 </div>
               </div>
@@ -1536,7 +1393,7 @@
                 <div class="flex items-center gap-1.5">
                   <button
                     type="button"
-                    data-buy-id="${p.id}"
+                    data-buy-id="${escapeHtml(p.id)}"
                     ${outOfStock ? 'disabled' : ''}
                     class="buy-now-btn px-3 py-2 rounded-xl bg-gradient-to-r from-warmAmber to-promoRose hover:brightness-105 disabled:opacity-40 text-white text-xs font-black shadow cursor-pointer"
                   >
@@ -1544,7 +1401,7 @@
                   </button>
                   <button
                     type="button"
-                    data-add-id="${p.id}"
+                    data-add-id="${escapeHtml(p.id)}"
                     ${outOfStock ? 'disabled' : ''}
                     class="add-to-cart-btn px-2.5 py-2 rounded-xl bg-goldAmber hover:brightness-105 disabled:opacity-40 text-midnightNav text-xs font-extrabold shadow cursor-pointer"
                   >
@@ -1565,12 +1422,6 @@
         grid.querySelectorAll('.buy-now-btn').forEach((btn) => {
           btn.addEventListener('click', () => addToCart(btn.getAttribute('data-buy-id'), true));
         });
-        grid.querySelectorAll('.regen-prod-art-btn').forEach((btn) => {
-          btn.addEventListener('click', async (e) => {
-            e.stopPropagation();
-            await regenerateProductArt(btn.getAttribute('data-regen-id'));
-          });
-        });
       }
 
       function renderPartnerStoresGrid() {
@@ -1583,16 +1434,16 @@
               <div>
                 <div class="flex items-center justify-between gap-1">
                   <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">
-                    ${s.upazila}
+                    ${escapeHtml(s.upazila)}
                   </span>
                   <span class="text-[11px] font-extrabold text-slate-500">${itemCount} products</span>
                 </div>
-                <h4 class="mt-2 text-sm font-extrabold text-midnightNav">${sName}</h4>
-                <p class="text-xs text-slate-600">Owner: ${s.owner} • ${s.specialty}</p>
+                <h4 class="mt-2 text-sm font-extrabold text-midnightNav">${escapeHtml(sName)}</h4>
+                <p class="text-xs text-slate-600">Owner: ${escapeHtml(s.owner)} • ${escapeHtml(s.specialty)}</p>
               </div>
               <button
                 type="button"
-                data-filter-store="${s.id}"
+                data-filter-store="${escapeHtml(s.id)}"
                 class="filter-store-btn w-full py-1.5 rounded-xl bg-white hover:bg-midnightNav hover:text-white border border-slate-300 text-xs font-extrabold text-midnightNav transition cursor-pointer"
               >
                 View Store Items
@@ -1624,7 +1475,6 @@
       function openQuickView(productId) {
         const prod = getProductById(productId);
         if (!prod) return;
-        activeQuickViewId = productId;
 
         const store = getStoreById(prod.storeId);
         const catMeta = getCategoryMeta(prod.category);
@@ -1632,9 +1482,11 @@
         const storeName = store ? (state.lang === 'bn' ? store.nameBn : store.nameEn) : 'Local Store';
 
         document.getElementById('qvCategoryBadge').textContent = state.lang === 'bn' ? catMeta.bn : catMeta.en;
-        document.getElementById('qvImage').src = prod.image;
-        document.getElementById('qvSeedLabel').textContent = `Seed #${prod.seed}`;
-        document.getElementById('qvAiPrompt').textContent = prod.aiPrompt || buildAiPromptForProduct(prod);
+        const photo = document.getElementById('qvImage');
+        photo.src = prod.image;
+        photo.alt = title;
+        document.getElementById('qvVideoWrap').classList.toggle('hidden', !prod.video);
+        updateVideoElement(document.getElementById('qvVideo'), prod.video);
         document.getElementById('qvTitle').textContent = title;
         document.getElementById('qvStoreLine').textContent = `Sold by ${storeName} • ${store ? store.upazila : 'Moulvibazar'}`;
         document.getElementById('qvPrice').textContent = formatBDT(prod.price);
@@ -1661,7 +1513,7 @@
       }
 
       function closeQuickView() {
-        activeQuickViewId = null;
+        updateVideoElement(document.getElementById('qvVideo'), '');
         const modal = document.getElementById('quickViewModal');
         modal.classList.add('hidden');
         modal.classList.remove('flex');
@@ -1669,21 +1521,24 @@
 
       async function regenerateProductArt(productId) {
         const prod = getProductById(productId);
-        if (!prod) return;
-        prod.seed = Math.floor(100 + Math.random() * 89900);
-        prod.aiPrompt = buildAiPromptForProduct(prod);
-        prod.image = generateAiStudioArt(prod);
-        await saveState(true);
-
-        if (activeQuickViewId === productId) {
-          openQuickView(productId);
-        }
-        if (state.page === 'admin') {
+        if (!prod || prod.photo || state.page !== 'admin') return;
+        try {
+          const saved = await writeCatalog('product', { ...prod, seed: Math.floor(100 + Math.random() * 89900) });
+          state.products = state.products.map(product => product.id === saved.id ? withListingImage(saved) : product);
+          await saveState();
           renderAdminConsole();
-        } else {
-          renderProductsGrid();
+          showToast(`Regenerated studio illustration (Seed #${saved.seed})`);
+        } catch (err) {
+          showToast(err.message);
         }
-        showToast(`Regenerated AI Studio visual (Seed #${prod.seed})`);
+      }
+
+      function updateVideoElement(element, url) {
+        if ((element.getAttribute('src') || '') === (url || '')) return;
+        element.pause();
+        if (url) element.src = url;
+        else element.removeAttribute('src');
+        element.load();
       }
 
       // Cart & Checkout Functions
@@ -1759,16 +1614,16 @@
               const store = getStoreById(prod.storeId);
               const title = state.lang === 'bn' ? prod.nameBn || prod.nameEn : prod.nameEn;
               return `<div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200">
-                <img src="${prod.image}" alt="${title}" class="w-14 h-14 rounded-xl object-cover bg-slate-900 shrink-0" />
+                <img src="${escapeHtml(prod.image)}" alt="${escapeHtml(title)}" class="w-14 h-14 rounded-xl object-cover bg-slate-900 shrink-0" />
                 <div class="flex-1 min-w-0">
-                  <div class="text-xs font-extrabold text-midnightNav truncate">${title}</div>
-                  <div class="text-[11px] text-slate-500 truncate">Sold by ${store ? store.nameEn : 'Local Store'}</div>
+                  <div class="text-xs font-extrabold text-midnightNav truncate">${escapeHtml(title)}</div>
+                  <div class="text-[11px] text-slate-500 truncate">Sold by ${escapeHtml(store ? store.nameEn : 'Local Store')}</div>
                   <div class="text-xs font-black text-royalSapphire mt-0.5">${formatBDT(prod.price * c.qty)}</div>
                 </div>
                 <div class="flex items-center gap-1">
-                  <button type="button" data-qty-id="${prod.id}" data-delta="-1" class="cart-qty-btn w-7 h-7 rounded-lg bg-white border border-slate-300 font-black text-xs cursor-pointer">-</button>
-                  <span class="w-6 text-center text-xs font-extrabold">${c.qty}</span>
-                  <button type="button" data-qty-id="${prod.id}" data-delta="1" class="cart-qty-btn w-7 h-7 rounded-lg bg-white border border-slate-300 font-black text-xs cursor-pointer">+</button>
+                  <button type="button" data-qty-id="${escapeHtml(prod.id)}" data-delta="-1" class="cart-qty-btn w-7 h-7 rounded-lg bg-white border border-slate-300 font-black text-xs cursor-pointer">-</button>
+                  <span class="w-6 text-center text-xs font-extrabold">${escapeHtml(c.qty)}</span>
+                  <button type="button" data-qty-id="${escapeHtml(prod.id)}" data-delta="1" class="cart-qty-btn w-7 h-7 rounded-lg bg-white border border-slate-300 font-black text-xs cursor-pointer">+</button>
                 </div>
               </div>`;
             })
@@ -1980,7 +1835,7 @@
             .map((it) => {
               const st = getStoreById(it.storeId);
               return `<div class="flex justify-between text-xs py-1 border-b border-slate-200/70 last:border-none">
-                <span>${it.nameEn} × ${it.qty} <span class="text-slate-500">(${st ? st.nameEn : 'Store'})</span></span>
+                <span>${escapeHtml(it.nameEn)} × ${escapeHtml(it.qty)} <span class="text-slate-500">(${escapeHtml(st ? st.nameEn : 'Store')})</span></span>
                 <span class="font-bold">${formatBDT(it.price * it.qty)}</span>
               </div>`;
             })
@@ -1990,20 +1845,20 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <span class="text-xs font-black uppercase text-royalSapphire">Order ID</span>
-                <div class="text-xl font-black text-midnightNav">${ord.orderId}</div>
+                <div class="text-xl font-black text-midnightNav">${escapeHtml(ord.orderId)}</div>
               </div>
               <div class="text-right">
                 <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-900 text-xs font-extrabold">
                   ${ORDER_STAGES[ord.stageIndex] || ORDER_STAGES[0]}
                 </span>
                 <div class="text-[11px] text-slate-500 mt-1">
-                  ${ord.paymentMethod}${ord.trxId ? ` • TrxID: ${ord.trxId}` : ''}
+                  ${escapeHtml(ord.paymentMethod)}${ord.trxId ? ` • TrxID: ${escapeHtml(ord.trxId)}` : ''}
                 </div>
               </div>
             </div>
 
             <div class="text-xs text-slate-600">
-              <span class="font-bold text-midnightNav">${ord.customerName}</span> (${ord.customerPhone}) — ${ord.address}, <span class="font-bold">${ord.zoneNameEn}</span>
+              <span class="font-bold text-midnightNav">${escapeHtml(ord.customerName)}</span> (${escapeHtml(ord.customerPhone)}) — ${escapeHtml(ord.address)}, <span class="font-bold">${escapeHtml(ord.zoneNameEn)}</span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 pt-1">
@@ -2013,7 +1868,7 @@
             <div class="bg-white rounded-xl p-3 border border-slate-200 space-y-1">
               ${itemsHtml}
               <div class="flex justify-between text-xs text-slate-600 pt-1">
-                <span>Delivery (${ord.zoneNameEn})</span>
+                <span>Delivery (${escapeHtml(ord.zoneNameEn)})</span>
                 <span>${formatBDT(ord.deliveryFee)}</span>
               </div>
               <div class="flex justify-between text-sm font-black text-midnightNav pt-1 border-t border-slate-200">
@@ -2026,12 +1881,12 @@
 
         recentList.innerHTML = state.orders
           .map(
-            (o) => `<button type="button" data-pick-order="${o.orderId}" class="pick-order-btn w-full text-left p-2.5 rounded-xl border ${
+            (o) => `<button type="button" data-pick-order="${escapeHtml(o.orderId)}" class="pick-order-btn w-full text-left p-2.5 rounded-xl border ${
               ord && ord.orderId === o.orderId ? 'border-royalSapphire bg-blue-50/60' : 'border-slate-200 bg-white hover:bg-slate-50'
             } flex items-center justify-between text-xs cursor-pointer">
               <div>
-                <span class="font-black text-midnightNav">${o.orderId}</span>
-                <span class="text-slate-500 ml-2">${o.customerName} • ${o.zoneNameEn}</span>
+                <span class="font-black text-midnightNav">${escapeHtml(o.orderId)}</span>
+                <span class="text-slate-500 ml-2">${escapeHtml(o.customerName)} • ${escapeHtml(o.zoneNameEn)}</span>
               </div>
               <div class="flex items-center gap-2">
                 <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold text-[10px]">
@@ -2059,7 +1914,7 @@
         document.getElementById('vendorSpecialty').innerHTML = catOptions;
 
         const storeOptions = state.stores
-          .map((s) => `<option value="${s.id}">${s.nameEn} (${s.upazila})</option>`)
+          .map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.nameEn)} (${escapeHtml(s.upazila)})</option>`)
           .join('');
         document.getElementById('prodStore').innerHTML = storeOptions;
 
@@ -2077,13 +1932,72 @@
 
         const draft = { nameEn, category, seed };
         const prompt = buildAiPromptForProduct(draft);
-        document.getElementById('formAiPreviewImg').src = generateAiStudioArt(draft);
-        document.getElementById('formAiPromptPreview').textContent = prompt;
+        const photo = mediaDraft.photoPreview || mediaDraft.photo;
+        const video = mediaDraft.videoPreview || directVideoLink(document.getElementById('prodVideoLink').value) || mediaDraft.video;
+        document.getElementById('formAiPreviewImg').src = photo || generateAiStudioArt(draft);
+        document.getElementById('formAiPromptPreview').textContent = photo ? 'This photo appears on the storefront and product detail page.' : prompt;
+        document.getElementById('removePhotoBtn').classList.toggle('hidden', !photo);
+        document.getElementById('removeVideoBtn').classList.toggle('hidden', !video);
+        const videoPreview = document.getElementById('formVideoPreview');
+        videoPreview.classList.toggle('hidden', !video);
+        updateVideoElement(videoPreview, video);
 
         const comm = Math.round(price * COMMISSION_RATE);
         const net = price - comm;
         document.getElementById('commissionPreviewText').textContent =
           `Commission (8%): ${formatBDT(comm)} • Net Seller Payout (92%): ${formatBDT(net)}`;
+      }
+
+      let mediaDraft = {};
+
+      function resetMediaDraft(product = {}) {
+        for (const key of ['photoPreview', 'videoPreview']) {
+          if (mediaDraft[key]) URL.revokeObjectURL(mediaDraft[key]);
+        }
+        const linkedVideo = directVideoLink(product.video);
+        mediaDraft = { photo: product.photo || '', video: linkedVideo ? '' : product.video || '' };
+        ['prodPhoto', 'prodVideo'].forEach(id => {
+          const field = document.getElementById(id);
+          field.value = '';
+          field.setCustomValidity('');
+        });
+        document.getElementById('prodVideoLink').value = linkedVideo;
+        document.getElementById('prodMediaStatus').textContent = '';
+      }
+
+      function directVideoLink(value) {
+        const url = URL.parse(value || '');
+        return url?.protocol === 'https:' && !url.username && !url.password && /\.(mp4|webm)$/i.test(url.pathname) ? url.href : '';
+      }
+
+      function handleMediaField(kind, field) {
+        const previewKey = `${kind}Preview`;
+        if (mediaDraft[previewKey]) URL.revokeObjectURL(mediaDraft[previewKey]);
+        mediaDraft[previewKey] = '';
+        const file = field.files[0];
+        const allowed = kind === 'photo' ? ['image/jpeg', 'image/png', 'image/webp'] : ['video/mp4', 'video/webm'];
+        field.setCustomValidity(file && (!allowed.includes(file.type) || !file.size || file.size > 4 * 1024 * 1024)
+          ? 'Choose a supported file of 4 MB or less.' : '');
+        const status = document.getElementById('prodMediaStatus');
+        status.textContent = field.validationMessage;
+        if (file && field.validity.valid) {
+          mediaDraft[previewKey] = URL.createObjectURL(file);
+          if (kind === 'video') document.getElementById('prodVideoLink').value = '';
+        }
+        updateFormAiPreviewAndSplit();
+      }
+
+      function removeDraftMedia(kind) {
+        const field = document.getElementById(kind === 'photo' ? 'prodPhoto' : 'prodVideo');
+        field.value = '';
+        mediaDraft[kind] = '';
+        if (kind === 'video') document.getElementById('prodVideoLink').value = '';
+        handleMediaField(kind, field);
+      }
+
+      async function uploadProductMedia(file) {
+        const result = await catalogRequest('/api/product-media/upload', { method: 'POST', body: file });
+        return result.url;
       }
 
       function resetProductForm() {
@@ -2092,6 +2006,7 @@
         document.getElementById('saveProductBtn').textContent = 'Save Product to Marketplace';
         document.getElementById('cancelEditProductBtn').classList.add('hidden');
         document.getElementById('productForm').reset();
+        resetMediaDraft();
         document.getElementById('prodSeed').value = String(Math.floor(200 + Math.random() * 800));
         document.getElementById('prodRating').value = '4.8';
         updateFormAiPreviewAndSplit();
@@ -2099,7 +2014,8 @@
 
       function startEditProduct(productId) {
         const prod = getProductById(productId);
-        if (!prod) return;
+        if (!prod || document.getElementById('saveProductBtn').disabled) return;
+        resetMediaDraft(prod);
         document.getElementById('editProductId').value = prod.id;
         document.getElementById('productFormTitle').textContent = `Edit Product: ${prod.nameEn}`;
         document.getElementById('saveProductBtn').textContent = 'Update Product';
@@ -2133,63 +2049,56 @@
 
         if (!nameEn) return;
 
-        if (editId) {
-          const existing = getProductById(editId);
-          if (existing) {
-            existing.nameEn = nameEn;
-            existing.nameBn = nameBn;
-            existing.category = category;
-            existing.storeId = storeId;
-            existing.seed = seed;
-            existing.price = price;
-            existing.stock = stock;
-            existing.rating = rating;
-            existing.descEn = descEn;
-            existing.aiPrompt = buildAiPromptForProduct(existing);
-            existing.image = generateAiStudioArt(existing);
-            state.ledger.unshift({
-              id: `LDG-${Date.now().toString().slice(-5)}`,
-              type: 'PRODUCT_UPDATED',
-              ref: existing.id,
-              amount: existing.price,
-              timestamp: new Date().toISOString()
-            });
-            showToast(`Updated "${nameEn}"`);
-          }
-        } else {
-          const newProd = {
-            id: `prd-${Date.now().toString().slice(-5)}`,
-            nameEn,
-            nameBn,
-            category,
-            storeId,
-            price,
-            stock,
-            rating,
-            seed,
-            descEn
-          };
-          newProd.aiPrompt = buildAiPromptForProduct(newProd);
-          newProd.image = generateAiStudioArt(newProd);
-          state.products.unshift(newProd);
-          state.ledger.unshift({
-            id: `LDG-${Date.now().toString().slice(-5)}`,
-            type: 'PRODUCT_CREATED',
-            ref: newProd.id,
-            amount: newProd.price,
-            timestamp: new Date().toISOString()
-          });
-          showToast(`Published "${nameEn}"`);
+        const photoFile = document.getElementById('prodPhoto').files[0];
+        const videoFile = document.getElementById('prodVideo').files[0];
+        const linkField = document.getElementById('prodVideoLink');
+        const videoLink = directVideoLink(linkField.value.trim());
+        const status = document.getElementById('prodMediaStatus');
+        if (linkField.value.trim() && !videoLink) {
+          status.textContent = 'Enter a direct HTTPS video link ending in .mp4 or .webm.';
+          linkField.focus();
+          return;
         }
-
-        await saveState(true);
-        resetProductForm();
-        renderAdminConsole();
+        const submit = document.getElementById('saveProductBtn');
+        if (submit.disabled) return;
+        submit.disabled = true;
+        try {
+          status.textContent = photoFile || videoFile ? 'Uploading listing media…' : 'Saving listing…';
+          const photo = photoFile ? await uploadProductMedia(photoFile) : mediaDraft.photo;
+          const video = videoFile && !videoLink ? await uploadProductMedia(videoFile) : videoLink || mediaDraft.video;
+          const saved = await writeCatalog('product', {
+            id: editId || 'prd-' + crypto.randomUUID(), nameEn, nameBn, category, storeId, seed, price, stock, rating, descEn, photo, video,
+          });
+          if (editId) state.products = state.products.map(product => product.id === editId ? withListingImage(saved) : product);
+          else state.products.unshift(withListingImage(saved));
+          state.ledger.unshift({
+            id: 'LDG-' + crypto.randomUUID(),
+            type: editId ? 'PRODUCT_UPDATED' : 'PRODUCT_CREATED',
+            ref: saved.id,
+            amount: saved.price,
+            timestamp: new Date().toISOString(),
+          });
+          await saveState();
+          resetProductForm();
+          renderAdminConsole();
+          showToast((editId ? 'Updated ' : 'Published ') + nameEn);
+        } catch (err) {
+          status.textContent = err.message;
+          showToast(err.message);
+        } finally {
+          submit.disabled = false;
+        }
       }
 
       async function deleteProductById(productId) {
         const prod = getProductById(productId);
         if (!prod) return;
+        try {
+          await writeCatalog('deleteProduct', { id: productId });
+        } catch (err) {
+          showToast(err.message);
+          return;
+        }
         state.products = state.products.filter((p) => p.id !== productId);
         state.cart = state.cart.filter((c) => c.productId !== productId);
         state.ledger.unshift({
@@ -2200,6 +2109,7 @@
           timestamp: new Date().toISOString()
         });
         await saveState(true);
+        if (document.getElementById('editProductId').value === productId) resetProductForm();
         renderAdminConsole();
         showToast(`Removed "${prod.nameEn}"`);
       }
@@ -2216,7 +2126,7 @@
         if (!nameEn || !owner || !phone) return;
 
         const newStore = {
-          id: `store-${Date.now().toString().slice(-5)}`,
+          id: `store-${crypto.randomUUID()}`,
           nameEn,
           nameBn,
           owner,
@@ -2224,7 +2134,12 @@
           upazila,
           specialty
         };
-        state.stores.push(newStore);
+        try {
+          state.stores.push(await writeCatalog('store', newStore));
+        } catch (err) {
+          showToast(err.message);
+          return;
+        }
         state.ledger.unshift({
           id: `LDG-${Date.now().toString().slice(-5)}`,
           type: 'STORE_ONBOARDED',
@@ -2293,21 +2208,21 @@
             const net = p.price - comm;
             return `<tr>
               <td class="py-2.5 pr-3">
-                <img src="${p.image}" alt="${p.nameEn}" class="w-12 h-10 rounded-lg object-cover bg-slate-900" />
+                <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.nameEn)}" class="w-12 h-10 rounded-lg object-cover bg-slate-900" />
               </td>
               <td class="py-2.5 px-3">
-                <div class="font-extrabold text-midnightNav">${p.nameEn}</div>
-                <div class="text-[11px] text-slate-500">Seed #${p.seed}</div>
+                <div class="font-extrabold text-midnightNav">${escapeHtml(p.nameEn)}</div>
+                <div class="text-[11px] text-slate-500">${p.photo ? 'Photo' : `Seed #${p.seed}`}${p.video ? ' · Video' : ''}</div>
               </td>
-              <td class="py-2.5 px-3 font-bold text-slate-700">${p.category}</td>
-              <td class="py-2.5 px-3 text-slate-700">${st ? st.nameEn : 'Store'}</td>
+              <td class="py-2.5 px-3 font-bold text-slate-700">${escapeHtml(p.category)}</td>
+              <td class="py-2.5 px-3 text-slate-700">${escapeHtml(st ? st.nameEn : 'Store')}</td>
               <td class="py-2.5 px-3 font-black text-midnightNav">${formatBDT(p.price)}</td>
               <td class="py-2.5 px-3 font-bold">${p.stock}</td>
               <td class="py-2.5 px-3 text-xs font-bold text-emerald-700">${formatBDT(comm)} / ${formatBDT(net)}</td>
               <td class="py-2.5 pl-3 text-right space-x-1 whitespace-nowrap">
-                <button type="button" data-adm-regen="${p.id}" class="adm-regen-btn px-2 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-extrabold cursor-pointer">↻ Regen AI</button>
-                <button type="button" data-adm-edit="${p.id}" class="adm-edit-btn px-2 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-midnightNav text-xs font-extrabold cursor-pointer">Edit</button>
-                <button type="button" data-adm-del="${p.id}" class="adm-del-btn px-2 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-promoRose text-xs font-extrabold cursor-pointer">Delete</button>
+                ${p.photo ? '' : `<button type="button" data-adm-regen="${escapeHtml(p.id)}" class="adm-regen-btn px-2 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-extrabold cursor-pointer">↻ Regen AI</button>`}
+                <button type="button" data-adm-edit="${escapeHtml(p.id)}" class="adm-edit-btn px-2 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-midnightNav text-xs font-extrabold cursor-pointer">Edit</button>
+                <button type="button" data-adm-del="${escapeHtml(p.id)}" class="adm-del-btn px-2 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-promoRose text-xs font-extrabold cursor-pointer">Delete</button>
               </td>
             </tr>`;
           })
@@ -2338,8 +2253,8 @@
             const storeNet = storeGross - storeComm;
             return `<div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <div class="text-sm font-extrabold text-midnightNav">${s.nameEn} <span class="text-xs font-bold text-slate-500">(${s.upazila})</span></div>
-                <div class="text-xs text-slate-600">Owner: ${s.owner} • ${s.phone} • ${s.specialty}</div>
+                <div class="text-sm font-extrabold text-midnightNav">${escapeHtml(s.nameEn)} <span class="text-xs font-bold text-slate-500">(${escapeHtml(s.upazila)})</span></div>
+                <div class="text-xs text-slate-600">Owner: ${escapeHtml(s.owner)} • ${escapeHtml(s.phone)} • ${escapeHtml(s.specialty)}</div>
               </div>
               <div class="text-right text-xs">
                 <div class="font-bold text-slate-600">Sales: ${formatBDT(storeGross)} • 8% Fee: ${formatBDT(storeComm)}</div>
@@ -2384,22 +2299,22 @@
             return `<div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-3">
               <div class="space-y-0.5">
                 <div class="text-sm font-black text-midnightNav">
-                  ${o.orderId} • <span class="text-royalSapphire">${ORDER_STAGES[o.stageIndex]}</span>
+                  ${escapeHtml(o.orderId)} • <span class="text-royalSapphire">${ORDER_STAGES[o.stageIndex]}</span>
                 </div>
                 <div class="text-xs text-slate-600">
-                  ${o.customerName} (${o.customerPhone}) • ${o.zoneNameEn} • ${o.paymentMethod}${o.trxId ? ` [${o.trxId}]` : ''}
+                  ${escapeHtml(o.customerName)} (${escapeHtml(o.customerPhone)}) • ${escapeHtml(o.zoneNameEn)} • ${escapeHtml(o.paymentMethod)}${o.trxId ? ` [${escapeHtml(o.trxId)}]` : ''}
                 </div>
                 <div class="text-[11px] font-bold text-emerald-700">
                   Total: ${formatBDT(o.total)} • 8% Comm: ${formatBDT(o.commission)} • 92% Payout: ${formatBDT(o.sellerPayout)}
                 </div>
               </div>
               <div class="flex items-center gap-2">
-                <button type="button" data-view-order="${o.orderId}" class="adm-view-order-btn px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-extrabold text-midnightNav cursor-pointer">
+                <button type="button" data-view-order="${escapeHtml(o.orderId)}" class="adm-view-order-btn px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-extrabold text-midnightNav cursor-pointer">
                   Track
                 </button>
                 <button
                   type="button"
-                  data-advance-order="${o.orderId}"
+                  data-advance-order="${escapeHtml(o.orderId)}"
                   ${!canAdvance ? 'disabled' : ''}
                   class="adm-advance-btn px-3 py-1.5 rounded-xl bg-gradient-to-r from-royalSapphire to-vibrantTeal disabled:opacity-40 text-white text-xs font-extrabold shadow cursor-pointer"
                 >
@@ -2423,7 +2338,7 @@
           .slice(0, 12)
           .map(
             (entry) => `<div class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 flex flex-wrap items-center justify-between gap-2">
-              <span class="text-amber-300 font-bold">${entry.id} • ${entry.type} • ${entry.ref}</span>
+              <span class="text-amber-300 font-bold">${escapeHtml(entry.id)} • ${escapeHtml(entry.type)} • ${escapeHtml(entry.ref)}</span>
               <span class="text-slate-300">${formatBDT(entry.amount || 0)}</span>
             </div>`
           )
@@ -2450,13 +2365,9 @@
       function bindEvents() {
         document.getElementById('brandLogoLink').addEventListener('click', (e) => {
           e.preventDefault();
-          setPage('public');
+          if (location.pathname !== '/') location.assign('/');
+          else window.scrollTo({ top: 0, behavior: 'smooth' });
         });
-        document.getElementById('pagePublicBtn').addEventListener('click', () => setPage('public'));
-        document.getElementById('pageAdminBtn').addEventListener('click', () => setPage('admin'));
-        document.getElementById('switchToAdminFromHeroBtn').addEventListener('click', () => setPage('admin'));
-        document.getElementById('backToShopperBtn').addEventListener('click', () => setPage('public'));
-        document.getElementById('goAdminStoresBtn').addEventListener('click', () => setPage('admin'));
 
         document.getElementById('langToggleBtn').addEventListener('click', async () => {
           state.lang = state.lang === 'en' ? 'bn' : 'en';
@@ -2514,9 +2425,6 @@
         document.getElementById('quickViewModal').addEventListener('click', (e) => {
           if (e.target.id === 'quickViewModal') closeQuickView();
         });
-        document.getElementById('qvRegenAiBtn').addEventListener('click', async () => {
-          if (activeQuickViewId) await regenerateProductArt(activeQuickViewId);
-        });
 
         // Cart Drawer
         document.getElementById('openCartBtn').addEventListener('click', openCartDrawer);
@@ -2545,7 +2453,30 @@
           }
         });
 
-        // Admin Forms & Controls
+      }
+
+      function bindAdminEvents() {
+        document.getElementById('backToShopperBtn').addEventListener('click', () => location.assign('/'));
+        document.getElementById('adminLogoutBtn').addEventListener('click', async () => {
+          try {
+            await adminSession.logout();
+            location.replace('/admin');
+          } catch {
+            showToast('Could not sign out. Please try again.');
+          }
+        });
+        document.getElementById('prodPhoto').addEventListener('change', event => handleMediaField('photo', event.target));
+        document.getElementById('prodVideo').addEventListener('change', event => handleMediaField('video', event.target));
+        document.getElementById('prodVideoLink').addEventListener('change', event => {
+          if (event.target.value.trim()) {
+            const fileField = document.getElementById('prodVideo');
+            fileField.value = '';
+            handleMediaField('video', fileField);
+          }
+          updateFormAiPreviewAndSplit();
+        });
+        document.getElementById('removePhotoBtn').addEventListener('click', () => removeDraftMedia('photo'));
+        document.getElementById('removeVideoBtn').addEventListener('click', () => removeDraftMedia('video'));
         ['prodNameEn', 'prodCategory', 'prodSeed', 'prodPrice'].forEach((id) => {
           document.getElementById(id).addEventListener('input', updateFormAiPreviewAndSplit);
           document.getElementById(id).addEventListener('change', updateFormAiPreviewAndSplit);
@@ -2558,27 +2489,39 @@
           document.getElementById('prodSeed').value = String(Math.floor(100 + Math.random() * 89900));
           updateFormAiPreviewAndSplit();
         });
-        document.getElementById('cancelEditProductBtn').addEventListener('click', resetProductForm);
+        document.getElementById('cancelEditProductBtn').addEventListener('click', () => {
+          if (!document.getElementById('saveProductBtn').disabled) resetProductForm();
+        });
         document.getElementById('productForm').addEventListener('submit', handleProductFormSubmit);
         document.getElementById('vendorForm').addEventListener('submit', handleVendorFormSubmit);
         document.getElementById('verifySha256Btn').addEventListener('click', verifySha256Integrity);
 
         document.getElementById('resetDemoDataBtn').addEventListener('click', async () => {
+          const { products, stores } = state;
           state = createDefaultState();
           state.page = 'admin';
+          state.products = products;
+          state.stores = stores;
           await saveState(true);
           renderShopperView();
           renderAdminConsole();
-          showToast('Demo marketplace data reset');
+          showToast('Local demo data reset. Published listings are unchanged.');
         });
       }
 
       async function initApp() {
         await loadState();
         bindEvents();
-        renderShopperView();
-        if (state.page === 'admin') {
-          setPage('admin');
+        const isAdminRoute = /^\/admin\/?$/.test(location.pathname);
+        const isIdentityCallback = /(?:^#|&)(?:confirmation_token|recovery_token|invite_token)=/.test(location.hash);
+        if (isAdminRoute || isIdentityCallback) {
+          window.addEventListener('pageshow', event => {
+            if (event.persisted) location.reload();
+          });
+          await startAdmin();
+        } else {
+          renderShopperView();
+          if (await loadCatalog()) renderShopperView();
         }
       }
 
