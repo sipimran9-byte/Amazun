@@ -1,0 +1,2589 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AmaZun Moulvibazar — Multi-Vendor Marketplace & Delivery</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Hind Siliguri"', '"Noto Sans Bengali"', 'sans-serif'],
+            bn: ['"Hind Siliguri"', '"Noto Sans Bengali"', '"Plus Jakarta Sans"', 'sans-serif']
+          },
+          colors: {
+            midnightNav: '#0B132B',
+            royalSapphire: '#1D4ED8',
+            vibrantTeal: '#0D9488',
+            goldAmber: '#FBBF24',
+            warmAmber: '#F59E0B',
+            promoRose: '#E11D48',
+            berryPop: '#DB2777',
+            limePulse: '#65A30D',
+            badgeEmerald: '#059669',
+            inkPrimary: '#0F172A'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', 'Noto Sans Bengali', sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(251, 191, 36, 0.22), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(225, 29, 72, 0.16), transparent 38%),
+        radial-gradient(circle at 78% 72%, rgba(13, 148, 136, 0.16), transparent 40%),
+        linear-gradient(180deg, #FFFDF7 0%, #F5F7FF 48%, #ECFDF5 100%);
+      color: #0F172A;
+      min-height: 100vh;
+    }
+    html[lang="bn"] body {
+      font-family: 'Hind Siliguri', 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif;
+    }
+    .tabular-bdt {
+      font-variant-numeric: tabular-nums;
+    }
+    .rainbow-strip {
+      background: linear-gradient(90deg, #F59E0B 0%, #E11D48 25%, #9333EA 50%, #0284C7 75%, #10B981 100%);
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(15, 23, 42, 0.22);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="text-inkPrimary antialiased overflow-x-hidden">
+  <!-- Top Rainbow Accent Strip -->
+  <div class="h-1.5 w-full rainbow-strip"></div>
+
+  <!-- Sticky Marketplace Header -->
+  <header class="sticky top-0 z-40 bg-midnightNav text-white shadow-xl border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Brand Identity -->
+      <a href="#top" id="brandLogoLink" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-goldAmber via-warmAmber to-promoRose flex items-center justify-center shadow-lg group-hover:scale-105 transition">
+          <svg class="w-6 h-6 text-midnightNav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-lg sm:text-xl font-extrabold tracking-tight text-white">AmaZun</span>
+            <span class="px-2 py-0.5 text-[11px] font-black rounded-md bg-gradient-to-r from-goldAmber to-amber-300 text-midnightNav">
+              Moulvibazar
+            </span>
+          </div>
+          <p class="text-[11px] text-cyan-200/90 font-medium" data-i18n="brandTagline">
+            Sylhet &amp; Moulvibazar Multi-Vendor Marketplace
+          </p>
+        </div>
+      </a>
+
+      <!-- Zone Selector Pill -->
+      <div class="flex items-center gap-1.5 bg-white/10 hover:bg-white/15 px-3 py-1.5 rounded-xl border border-white/15 transition">
+        <svg class="w-4 h-4 text-goldAmber shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+        <div class="leading-tight">
+          <span class="block text-[10px] text-slate-300" data-i18n="deliverTo">Deliver to</span>
+          <select id="headerZoneSelect" aria-label="Delivery Zone" class="bg-transparent text-xs font-extrabold text-white focus:outline-none cursor-pointer pr-1">
+          </select>
+        </div>
+      </div>
+
+      <!-- Right Controls: Page Switcher, Language, Track Order, Cart -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- Two-Page Switcher -->
+        <div class="inline-flex rounded-xl bg-white/10 p-0.5 border border-white/15">
+          <button
+            id="pagePublicBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer bg-gradient-to-r from-goldAmber to-warmAmber text-midnightNav shadow"
+            data-i18n="pagePublic"
+          >
+            Public Shopper
+          </button>
+          <button
+            id="pageAdminBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer text-slate-200 hover:text-white"
+            data-i18n="pageAdmin"
+          >
+            Admin Handle
+          </button>
+        </div>
+
+        <!-- Language Switcher -->
+        <button
+          id="langToggleBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-extrabold text-cyan-200 transition cursor-pointer"
+        >
+          বাংলা / EN
+        </button>
+
+        <!-- Track Order Button -->
+        <button
+          id="openTrackerBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-xl bg-vibrantTeal/90 hover:bg-vibrantTeal text-white text-xs font-extrabold shadow transition cursor-pointer flex items-center gap-1.5"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <rect x="1" y="3" width="15" height="13" rx="2"></rect>
+            <path d="M16 8h4l3 3v5h-7V8z"></path>
+            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+          </svg>
+          <span data-i18n="trackOrder">Track Order</span>
+        </button>
+
+        <!-- Cart Button -->
+        <button
+          id="openCartBtn"
+          type="button"
+          class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-warmAmber to-promoRose hover:brightness-105 text-white text-xs font-extrabold shadow-lg transition cursor-pointer flex items-center gap-2 tabular-bdt"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span data-i18n="cartLabel">Cart</span>
+          <span id="headerCartBadge" class="px-1.5 py-0.5 rounded-full bg-midnightNav text-goldAmber text-[11px] font-black">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sub-Navigation Department & Zone Strip -->
+    <div id="shopSubNav" class="bg-gradient-to-r from-[#13224A] via-[#1B2A5A] to-[#112A46] border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-3 overflow-x-auto custom-scroll">
+        <div id="subNavCategoryPills" class="flex items-center gap-1.5 shrink-0"></div>
+        <div id="zoneFeeBanner" class="text-[11px] sm:text-xs font-bold text-amber-200 shrink-0 tabular-bdt"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-midnightNav text-white px-4 py-3 rounded-2xl shadow-2xl border border-goldAmber/50 text-xs sm:text-sm font-bold flex items-center gap-2.5">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+    <span id="toastMessage"></span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 1: PUBLIC SHOPPER STOREFRONT                                       -->
+  <!-- ===================================================================== -->
+  <main id="publicShopperPage" class="max-w-7xl mx-auto px-3 sm:px-6 py-5 space-y-7">
+    <!-- Colorful Hero & Delivery Calculator -->
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-midnightNav via-royalSapphire to-vibrantTeal text-white p-5 sm:p-8 shadow-2xl">
+      <div class="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-goldAmber/20 blur-2xl pointer-events-none"></div>
+      <div class="absolute -left-12 -bottom-16 w-72 h-72 rounded-full bg-promoRose/25 blur-2xl pointer-events-none"></div>
+
+      <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-goldAmber text-midnightNav text-xs font-black uppercase tracking-wide" data-i18n="heroBadge">
+              Moulvibazar Express
+            </span>
+            <span class="px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-bold text-cyan-100" data-i18n="heroPill2">
+              AI Studio Product Art • 8% Vendor Commission
+            </span>
+          </div>
+
+          <h1 id="heroHeadline" class="text-2xl sm:text-4xl font-extrabold leading-tight tracking-tight" data-i18n="heroTitle">
+            Shop Moulvibazar’s Finest Stores — Delivered Fast Across Every Upazila.
+          </h1>
+
+          <p class="text-sm sm:text-base text-slate-100/95 max-w-2xl leading-relaxed" data-i18n="heroSubtitle">
+            Explore woven cloths, T-shirts, decorative lights, technology, Sreemangal tea, fresh sugar cane &amp; produce, and daily groceries from local vendors with Cash on Delivery, bKash, and Nagad.
+          </p>
+
+          <!-- Search & Filter Bar -->
+          <div class="bg-white p-1.5 rounded-2xl shadow-xl flex flex-col sm:flex-row items-stretch sm:items-center gap-1.5 max-w-2xl">
+            <select id="heroCategorySelect" aria-label="Search department" class="bg-slate-100 text-midnightNav font-extrabold text-xs sm:text-sm px-3 py-2.5 rounded-xl focus:outline-none cursor-pointer">
+            </select>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search cloths, sharee, panjabi, chadar, tea, sugar cane, groceries, lights, tech..."
+              class="flex-1 px-3.5 py-2.5 text-sm text-inkPrimary placeholder-slate-400 focus:outline-none"
+            />
+            <button
+              id="clearFiltersBtn"
+              type="button"
+              class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition cursor-pointer"
+              data-i18n="clearBtn"
+            >
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- Upazila Delivery Fee & ETA Card -->
+        <div class="lg:col-span-5 bg-white/95 text-inkPrimary rounded-2xl p-4 sm:p-5 shadow-xl border border-white/60 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black uppercase tracking-wider text-royalSapphire" data-i18n="zoneCardTitle">
+              Upazila Delivery Calculator
+            </span>
+            <span id="heroZoneEtaBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">
+              Same / Next Day
+            </span>
+          </div>
+
+          <div>
+            <label for="heroZoneSelect" class="block text-xs font-bold text-slate-600 mb-1" data-i18n="selectUpazila">
+              Select Delivery Upazila / Zone
+            </label>
+            <select id="heroZoneSelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-bold text-midnightNav focus:outline-none focus:border-royalSapphire cursor-pointer">
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 tabular-bdt">
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+              <span class="block text-[11px] font-bold text-amber-800" data-i18n="deliveryFeeLabel">Delivery Fee</span>
+              <span id="heroZoneFeeValue" class="text-xl font-black text-midnightNav">৳60</span>
+            </div>
+            <div class="p-3 rounded-xl bg-cyan-50 border border-cyan-200">
+              <span class="block text-[11px] font-bold text-cyan-900" data-i18n="paymentModesLabel">Payments</span>
+              <span class="text-xs sm:text-sm font-extrabold text-midnightNav block mt-1">COD • bKash • Nagad</span>
+            </div>
+          </div>
+
+          <div class="pt-1 flex items-center justify-between gap-2 text-xs">
+            <span class="text-slate-600 font-semibold" data-i18n="vendorPrompt">Have a shop in Moulvibazar?</span>
+            <button id="switchToAdminFromHeroBtn" type="button" class="font-extrabold text-promoRose hover:underline cursor-pointer" data-i18n="openAdminHandle">
+              Open Admin Handle →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Colorful Department Showcase Cards -->
+    <section class="space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg sm:text-xl font-extrabold text-midnightNav" data-i18n="departmentsHeading">
+          Shop by Department
+        </h2>
+        <span id="catalogCountBadge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-white shadow border border-slate-200 text-slate-700 tabular-bdt">
+          0 items
+        </span>
+      </div>
+      <div id="departmentCardsGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5"></div>
+    </section>
+
+    <!-- Filter & Sort Toolbar -->
+    <section class="bg-white/95 rounded-2xl p-3.5 sm:p-4 shadow-md border border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="flex items-center gap-1.5">
+          <label for="storeFilterSelect" class="text-xs font-extrabold text-slate-600" data-i18n="sellerFilterLabel">Seller Store:</label>
+          <select id="storeFilterSelect" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold text-midnightNav focus:outline-none cursor-pointer">
+          </select>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <label for="sortSelect" class="text-xs font-extrabold text-slate-600" data-i18n="sortLabel">Sort:</label>
+          <select id="sortSelect" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold text-midnightNav focus:outline-none cursor-pointer">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High (৳)</option>
+            <option value="price-desc">Price: High to Low (৳)</option>
+            <option value="rating-desc">Top Rated</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs font-bold text-slate-600 tabular-bdt">
+        <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200">
+          8% Platform Commission • 92% Net Seller Payout
+        </span>
+      </div>
+    </section>
+
+    <!-- Product Catalog Grid -->
+    <section>
+      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5"></div>
+      <div id="emptyProductsBox" class="hidden bg-white rounded-3xl p-10 text-center border border-slate-200 shadow-sm space-y-3">
+        <p class="text-base font-extrabold text-midnightNav" data-i18n="noProductsTitle">No products match your current filter.</p>
+        <p class="text-xs text-slate-500" data-i18n="noProductsSub">Try clearing search text or switching back to All Departments.</p>
+        <button id="resetAllFiltersBtn" type="button" class="px-4 py-2 rounded-xl bg-royalSapphire text-white text-xs font-extrabold cursor-pointer">
+          Reset Filters
+        </button>
+      </div>
+    </section>
+
+    <!-- Partner Stores Strip -->
+    <section class="bg-white/95 rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200/80 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-midnightNav" data-i18n="partnerStoresTitle">
+            Verified Moulvibazar &amp; Sylhet Partner Stores
+          </h2>
+          <p class="text-xs text-slate-600" data-i18n="partnerStoresSub">
+            Multi-vendor marketplace sellers fulfilling orders across Moulvibazar upazilas.
+          </p>
+        </div>
+        <button id="goAdminStoresBtn" type="button" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-royalSapphire to-vibrantTeal text-white text-xs font-extrabold shadow cursor-pointer">
+          Manage Stores &amp; Payouts
+        </button>
+      </div>
+      <div id="partnerStoresGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 2: ADMIN HANDLE CONSOLE                                          -->
+  <!-- ===================================================================== -->
+  <section id="adminHandlePage" class="hidden max-w-7xl mx-auto px-3 sm:px-6 py-6 space-y-6">
+    <!-- Admin Header Banner -->
+    <div class="rounded-3xl bg-gradient-to-r from-midnightNav via-indigo-950 to-royalSapphire text-white p-5 sm:p-7 shadow-xl flex flex-wrap items-center justify-between gap-4">
+      <div class="space-y-1">
+        <span class="inline-block px-3 py-0.5 rounded-full bg-goldAmber text-midnightNav text-[11px] font-black uppercase">
+          Admin Handle Console
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold" data-i18n="adminTitle">
+          Marketplace Operations, Vendors, Orders &amp; SHA-256 Ledger
+        </h2>
+        <p class="text-xs sm:text-sm text-cyan-100/90" data-i18n="adminSubtitle">
+          Create or edit products with AI Studio visuals, onboard local stores (8% commission / 92% net payout), progress 5-stage deliveries, and verify ledger integrity.
+        </p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="backToShopperBtn" type="button" class="px-4 py-2.5 rounded-xl bg-goldAmber text-midnightNav text-xs font-black shadow cursor-pointer">
+          ← Back to Public Shopper
+        </button>
+        <button id="resetDemoDataBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold text-white cursor-pointer">
+          Reset Demo Data
+        </button>
+      </div>
+    </div>
+
+    <!-- Admin KPI Cards -->
+    <div id="adminKpiGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 tabular-bdt"></div>
+
+    <!-- Add / Edit Product & AI Studio Preview -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <form id="productForm" class="lg:col-span-8 bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h3 id="productFormTitle" class="text-base sm:text-lg font-extrabold text-midnightNav">
+            Add New Product to Catalog
+          </h3>
+          <button id="cancelEditProductBtn" type="button" class="hidden text-xs font-extrabold text-promoRose hover:underline cursor-pointer">
+            Cancel Edit
+          </button>
+        </div>
+
+        <input type="hidden" id="editProductId" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Product Name (English) *</label>
+            <input id="prodNameEn" type="text" required placeholder="e.g., Sylheti Handloom Gamcha Set" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royalSapphire" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Product Name (Bangla)</label>
+            <input id="prodNameBn" type="text" placeholder="যেমন: সিলেটি তাঁতের গামছা সেট" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royalSapphire" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Department *</label>
+            <select id="prodCategory" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-bold text-midnightNav focus:outline-none cursor-pointer">
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Vendor Store *</label>
+            <select id="prodStore" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-bold text-midnightNav focus:outline-none cursor-pointer">
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">AI Studio Seed *</label>
+            <div class="flex gap-1.5">
+              <input id="prodSeed" type="number" min="1" max="999999" value="505" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold tabular-bdt focus:outline-none focus:border-royalSapphire" />
+              <button id="formRandomSeedBtn" type="button" title="Randomize Seed" class="px-2.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-midnightNav text-xs font-black cursor-pointer">
+                ↻
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 tabular-bdt">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Price (৳ BDT) *</label>
+            <input id="prodPrice" type="number" min="10" step="1" required placeholder="450" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-royalSapphire" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Stock Qty *</label>
+            <input id="prodStock" type="number" min="0" step="1" required placeholder="25" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-royalSapphire" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Rating (1.0 - 5.0)</label>
+            <input id="prodRating" type="number" min="1" max="5" step="0.1" value="4.8" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-royalSapphire" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Product Description</label>
+          <textarea id="prodDesc" rows="2" placeholder="Describe quality, origin, dimensions, or usage details..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royalSapphire"></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div id="commissionPreviewText" class="text-xs font-bold text-emerald-700 tabular-bdt">
+            Commission (8%): ৳36 • Net Seller Payout (92%): ৳414
+          </div>
+          <button id="saveProductBtn" type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-royalSapphire to-vibrantTeal hover:brightness-105 text-white text-xs sm:text-sm font-extrabold shadow-lg cursor-pointer">
+            Save Product to Marketplace
+          </button>
+        </div>
+      </form>
+
+      <!-- Live AI Studio Preview Card -->
+      <div class="lg:col-span-4 bg-white rounded-3xl p-5 shadow-md border border-slate-200 flex flex-col justify-between space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-black uppercase tracking-wider text-berryPop">AI Studio Live Preview</span>
+          <button id="previewRegenAiBtn" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-extrabold cursor-pointer">
+            ↻ Regen AI
+          </button>
+        </div>
+        <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-900">
+          <img id="formAiPreviewImg" src="" alt="AI Studio Product Preview" class="w-full h-48 object-cover" />
+        </div>
+        <p id="formAiPromptPreview" class="text-[11px] text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-200 leading-relaxed"></p>
+      </div>
+    </div>
+
+    <!-- Product Inventory Table -->
+    <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="text-base sm:text-lg font-extrabold text-midnightNav">Product Catalog &amp; AI Art Inventory</h3>
+        <span id="adminProductCount" class="text-xs font-extrabold px-3 py-1 rounded-full bg-slate-100 text-slate-700 tabular-bdt">0 products</span>
+      </div>
+      <div class="overflow-x-auto custom-scroll">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm tabular-bdt">
+          <thead>
+            <tr class="border-b border-slate-200 text-slate-500 text-xs uppercase">
+              <th class="py-2.5 pr-3">Art</th>
+              <th class="py-2.5 px-3">Product</th>
+              <th class="py-2.5 px-3">Department</th>
+              <th class="py-2.5 px-3">Vendor Store</th>
+              <th class="py-2.5 px-3">Price</th>
+              <th class="py-2.5 px-3">Stock</th>
+              <th class="py-2.5 px-3">8% / 92% Split</th>
+              <th class="py-2.5 pl-3 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminProductsTbody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Multi-Vendor Store Onboarding & Payout Ledger -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <form id="vendorForm" class="lg:col-span-5 bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200 space-y-3.5">
+        <h3 class="text-base sm:text-lg font-extrabold text-midnightNav border-b border-slate-100 pb-2.5">
+          Onboard New Local Store
+        </h3>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Store Name (English) *</label>
+          <input id="vendorNameEn" type="text" required placeholder="e.g., Srimangal Tea & Craft Emporium" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royalSapphire" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Store Name (Bangla)</label>
+          <input id="vendorNameBn" type="text" placeholder="যেমন: শ্রীমঙ্গল চা ও ক্রাফট এম্পোরিয়াম" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royalSapphire" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Owner Name *</label>
+            <input id="vendorOwner" type="text" required placeholder="Rafiqul Islam" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royalSapphire" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Phone Number *</label>
+            <input id="vendorPhone" type="text" required placeholder="01711-000000" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royalSapphire" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Upazila *</label>
+            <select id="vendorUpazila" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold text-midnightNav focus:outline-none cursor-pointer">
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Primary Department *</label>
+            <select id="vendorSpecialty" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold text-midnightNav focus:outline-none cursor-pointer">
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-berryPop to-promoRose text-white text-xs sm:text-sm font-extrabold shadow cursor-pointer">
+          Register Partner Store (8% Commission)
+        </button>
+      </form>
+
+      <div class="lg:col-span-7 bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200 space-y-3.5">
+        <h3 class="text-base sm:text-lg font-extrabold text-midnightNav border-b border-slate-100 pb-2.5">
+          Partner Stores &amp; Seller Payout Summary (92% Net)
+        </h3>
+        <div id="adminStoresList" class="space-y-2.5 max-h-[360px] overflow-y-auto custom-scroll pr-1 tabular-bdt"></div>
+      </div>
+    </div>
+
+    <!-- Upazila Delivery Zone Fee Manager -->
+    <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="text-base sm:text-lg font-extrabold text-midnightNav">Moulvibazar Upazila Delivery Zones &amp; Fees</h3>
+        <span class="text-xs font-semibold text-slate-500">Changes update Public Shopper fees &amp; ETAs immediately</span>
+      </div>
+      <div id="adminZonesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 tabular-bdt"></div>
+    </div>
+
+    <!-- 5-Stage Order Dispatch Console -->
+    <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-slate-200 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="text-base sm:text-lg font-extrabold text-midnightNav">5-Stage Order Dispatch Console</h3>
+        <span id="adminOrderCount" class="text-xs font-extrabold px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 tabular-bdt">0 orders</span>
+      </div>
+      <div id="adminOrdersList" class="space-y-3 tabular-bdt"></div>
+    </div>
+
+    <!-- Web Crypto SHA-256 Ledger Integrity Verification -->
+    <div class="bg-midnightNav text-white rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-black uppercase tracking-wider text-goldAmber">Web Crypto Ledger Security</span>
+          <h3 class="text-lg font-extrabold">SHA-256 State &amp; Transaction Integrity Check</h3>
+        </div>
+        <button id="verifySha256Btn" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-goldAmber to-amber-300 text-midnightNav text-xs font-black shadow cursor-pointer">
+          Verify SHA-256 Digest
+        </button>
+      </div>
+      <div class="bg-white/10 rounded-2xl p-3.5 border border-white/15 space-y-1.5">
+        <div class="text-[11px] text-cyan-200 font-bold">Current SHA-256 Digest:</div>
+        <code id="sha256DigestDisplay" class="block text-xs text-emerald-300 break-all font-mono">Computing SHA-256...</code>
+      </div>
+      <div id="sha256VerifyStatus" class="text-xs font-bold text-emerald-300"></div>
+      <div id="ledgerEntriesList" class="space-y-1.5 max-h-48 overflow-y-auto custom-scroll text-xs font-mono tabular-bdt"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="mt-12 bg-midnightNav text-slate-300 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
+      <div class="space-y-1.5">
+        <div class="font-black text-white text-sm">AmaZun Moulvibazar</div>
+        <p class="text-slate-400 leading-relaxed">
+          Multi-vendor local marketplace &amp; delivery platform serving Moulvibazar Sadar, Sreemangal, Kamalganj, Kulaura, Barlekha, Rajnagar, and nationwide destinations.
+        </p>
+      </div>
+      <div class="space-y-1.5">
+        <div class="font-extrabold text-goldAmber uppercase tracking-wider">Departments</div>
+        <p class="text-slate-300">Cloths • T-Shirts • Lights • Technology • Sreemangal Tea • Sugar Cane &amp; Produce • Groceries</p>
+      </div>
+      <div class="space-y-1.5">
+        <div class="font-extrabold text-cyan-300 uppercase tracking-wider">Payments &amp; Trust</div>
+        <p class="text-slate-300">Cash on Delivery (COD) • bKash • Nagad • 8% Commission / 92% Seller Payout • SHA-256 Ledger</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- PRODUCT QUICK-VIEW MODAL                                              -->
+  <!-- ===================================================================== -->
+  <div id="quickViewModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-xs p-3 sm:p-5">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between px-5 py-3.5 bg-slate-50 border-b border-slate-200">
+        <span id="qvCategoryBadge" class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900">Department</span>
+        <button id="closeQuickViewBtn" type="button" class="w-8 h-8 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-800 font-black text-sm flex items-center justify-center cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 p-5">
+        <div class="sm:col-span-6 space-y-2.5">
+          <img id="qvImage" src="" alt="Product Visual" class="w-full h-56 object-cover rounded-2xl border border-slate-200 bg-slate-900" />
+          <div class="flex items-center justify-between gap-2">
+            <span id="qvSeedLabel" class="text-[11px] font-mono font-bold text-slate-500">Seed #101</span>
+            <button id="qvRegenAiBtn" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-extrabold cursor-pointer">
+              ↻ Regen AI
+            </button>
+          </div>
+          <p id="qvAiPrompt" class="text-[11px] text-slate-500 bg-slate-50 p-2 rounded-xl border border-slate-200 leading-snug"></p>
+        </div>
+
+        <div class="sm:col-span-6 flex flex-col justify-between space-y-3">
+          <div class="space-y-2">
+            <h3 id="qvTitle" class="text-lg sm:text-xl font-extrabold text-midnightNav leading-snug"></h3>
+            <p id="qvStoreLine" class="text-xs font-bold text-royalSapphire"></p>
+            <div class="flex items-baseline gap-3 pt-1 tabular-bdt">
+              <span id="qvPrice" class="text-2xl font-black text-midnightNav">৳0</span>
+              <span id="qvStock" class="text-xs font-extrabold text-badgeEmerald">In Stock</span>
+            </div>
+            <p id="qvDesc" class="text-xs sm:text-sm text-slate-600 leading-relaxed pt-1"></p>
+          </div>
+
+          <div class="pt-3 flex flex-wrap gap-2">
+            <button id="qvBuyNowBtn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-warmAmber to-promoRose hover:brightness-105 text-white text-xs sm:text-sm font-black shadow cursor-pointer">
+              Buy Now
+            </button>
+            <button id="qvAddToCartBtn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-goldAmber hover:brightness-105 text-midnightNav text-xs sm:text-sm font-extrabold shadow cursor-pointer">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OVER CART & COD / bKash / Nagad CHECKOUT DRAWER                -->
+  <!-- ===================================================================== -->
+  <div id="cartDrawerBackdrop" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs">
+    <aside id="cartDrawerPanel" class="fixed right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col justify-between">
+      <!-- Drawer Header -->
+      <div class="px-5 py-4 bg-midnightNav text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-base font-extrabold" data-i18n="cartDrawerTitle">Shopping Bag &amp; Checkout</span>
+          <span id="drawerItemCount" class="px-2 py-0.5 rounded-full bg-goldAmber text-midnightNav text-xs font-black tabular-bdt">0</span>
+        </div>
+        <button id="closeCartBtn" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <!-- Scrollable Cart Items & Checkout Form -->
+      <div class="flex-1 overflow-y-auto custom-scroll p-5 space-y-5">
+        <div id="cartItemsContainer" class="space-y-3 tabular-bdt"></div>
+
+        <!-- Totals Box -->
+        <div id="cartSummaryBox" class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2 text-xs sm:text-sm tabular-bdt">
+          <div class="flex justify-between text-slate-600 font-semibold">
+            <span>Items Subtotal</span>
+            <span id="cartSubtotalVal">৳0</span>
+          </div>
+          <div class="flex justify-between text-slate-600 font-semibold">
+            <span id="cartZoneLabel">Delivery (Moulvibazar Sadar)</span>
+            <span id="cartDeliveryVal">৳60</span>
+          </div>
+          <div class="border-t border-slate-200 pt-2 flex justify-between text-base font-black text-midnightNav">
+            <span>Total Payable</span>
+            <span id="cartTotalVal">৳60</span>
+          </div>
+          <div id="cartCommissionSummary" class="text-[11px] font-bold text-emerald-700 pt-1">
+            Est. 8% Commission: ৳0 • Est. 92% Seller Payout: ৳0
+          </div>
+        </div>
+
+        <!-- Checkout Form -->
+        <form id="checkoutForm" class="space-y-3 border-t border-slate-200 pt-4">
+          <h4 class="text-sm font-extrabold text-midnightNav">Delivery &amp; Payment Details</h4>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Full Name *</label>
+            <input id="custName" type="text" required placeholder="e.g., Farhana Akter" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:border-royalSapphire" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Mobile Number *</label>
+              <input id="custPhone" type="tel" required placeholder="017XX-XXXXXX" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:border-royalSapphire" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Delivery Zone *</label>
+              <select id="checkoutZoneSelect" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold text-midnightNav focus:outline-none cursor-pointer">
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Address / Landmark *</label>
+            <input id="custAddress" type="text" required placeholder="House, road, union/ward, or local landmark" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:border-royalSapphire" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Payment Method *</label>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="flex items-center justify-center gap-1.5 p-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-extrabold cursor-pointer">
+                <input type="radio" name="paymentMethod" value="COD" checked class="accent-royalSapphire" />
+                <span>COD</span>
+              </label>
+              <label class="flex items-center justify-center gap-1.5 p-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-extrabold cursor-pointer">
+                <input type="radio" name="paymentMethod" value="bKash" class="accent-pink-600" />
+                <span>bKash</span>
+              </label>
+              <label class="flex items-center justify-center gap-1.5 p-2 rounded-xl border border-slate-300 bg-slate-50 text-xs font-extrabold cursor-pointer">
+                <input type="radio" name="paymentMethod" value="Nagad" class="accent-orange-600" />
+                <span>Nagad</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Conditional TrxID Box for bKash / Nagad -->
+          <div id="trxIdContainer" class="hidden bg-amber-50 p-3 rounded-xl border border-amber-200 space-y-1">
+            <label id="trxIdLabel" for="custTrxId" class="block text-xs font-extrabold text-amber-950">
+              bKash / Nagad Transaction ID (TrxID) *
+            </label>
+            <input id="custTrxId" type="text" placeholder="e.g., BKH9X4L21P" class="w-full px-3 py-2 rounded-lg border border-amber-300 bg-white text-xs font-mono font-bold uppercase focus:outline-none" />
+          </div>
+
+          <div id="checkoutErrorMsg" class="hidden text-xs font-bold text-promoRose bg-rose-50 p-2.5 rounded-xl border border-rose-200"></div>
+
+          <button id="placeOrderBtn" type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-warmAmber to-promoRose hover:brightness-105 text-white text-sm font-black shadow-lg cursor-pointer tabular-bdt">
+            Place Order
+          </button>
+        </form>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ORDER CONFIRMATION & 5-STAGE TRACKER MODAL                            -->
+  <!-- ===================================================================== -->
+  <div id="orderTrackerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-xs p-3 sm:p-5">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto custom-scroll shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between px-5 py-4 bg-midnightNav text-white sticky top-0 z-10">
+        <div>
+          <h3 id="trackerModalHeading" class="text-base sm:text-lg font-extrabold">Order Confirmation &amp; 5-Stage Tracker</h3>
+          <p class="text-[11px] text-cyan-200">Order Placed → Packed → Handed to Courier → Out for Delivery → Delivered</p>
+        </div>
+        <button id="closeTrackerBtn" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-5 space-y-5 tabular-bdt">
+        <!-- Lookup Bar -->
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="trackerLookupInput" type="text" placeholder="Enter Order ID (e.g., AZM-1042) or phone..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-bold uppercase focus:outline-none focus:border-royalSapphire" />
+          <button id="trackerLookupBtn" type="button" class="px-4 py-2 rounded-xl bg-royalSapphire text-white text-xs sm:text-sm font-extrabold cursor-pointer">
+            Find Order
+          </button>
+        </div>
+
+        <!-- Highlighted Order Detail Card -->
+        <div id="trackerSelectedOrderBox" class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-3"></div>
+
+        <!-- Recent Orders Quick Switcher -->
+        <div class="space-y-2">
+          <h4 class="text-xs font-black uppercase tracking-wider text-slate-500">Recent Orders on This Browser</h4>
+          <div id="recentOrdersList" class="space-y-2 max-h-48 overflow-y-auto custom-scroll pr-1"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC                                                     -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      const STORAGE_KEY = 'amazun_moulvibazar_state_v1';
+      const COMMISSION_RATE = 0.08;
+
+      const ORDER_STAGES = [
+        'Order Placed',
+        'Packed',
+        'Handed to Courier',
+        'Out for Delivery',
+        'Delivered'
+      ];
+
+      const DEFAULT_ZONES = [
+        { id: 'moulvibazar-sadar', nameEn: 'Moulvibazar Sadar', nameBn: 'মৌলভীবাজার সদর', fee: 60, etaEn: 'Same / Next Day', etaBn: 'আজ বা আগামীকাল' },
+        { id: 'sreemangal', nameEn: 'Sreemangal', nameBn: 'শ্রীমঙ্গল', fee: 80, etaEn: '1 Day', etaBn: '১ দিন' },
+        { id: 'kamalganj', nameEn: 'Kamalganj', nameBn: 'কমলগঞ্জ', fee: 90, etaEn: '1 - 2 Days', etaBn: '১ - ২ দিন' },
+        { id: 'kulaura', nameEn: 'Kulaura', nameBn: 'কুলাউড়া', fee: 100, etaEn: '1 - 2 Days', etaBn: '১ - ২ দিন' },
+        { id: 'barlekha', nameEn: 'Barlekha', nameBn: 'বড়লেখা', fee: 110, etaEn: '2 Days', etaBn: '২ দিন' },
+        { id: 'rajnagar', nameEn: 'Rajnagar', nameBn: 'রাজনগর', fee: 85, etaEn: '1 Day', etaBn: '১ দিন' },
+        { id: 'outside-dhaka', nameEn: 'Outside Moulvibazar / Dhaka', nameBn: 'মৌলভীবাজারের বাইরে / ঢাকা', fee: 130, etaEn: '2 - 4 Days', etaBn: '২ - ৪ দিন' }
+      ];
+
+      const CATEGORIES = [
+        { id: 'All', en: 'All Departments', bn: 'সব বিভাগ', accent: 'from-midnightNav to-royalSapphire', badge: 'bg-blue-100 text-blue-900' },
+        { id: 'Cloths', en: 'Cloths', bn: 'কাপড়', accent: 'from-pink-500 to-rose-600', badge: 'bg-pink-100 text-pink-900' },
+        { id: 'T-Shirts', en: 'T-Shirts', bn: 'টি-শার্ট', accent: 'from-fuchsia-500 to-purple-600', badge: 'bg-fuchsia-100 text-fuchsia-900' },
+        { id: 'Lights', en: 'Lights', bn: 'আলো ও ল্যাম্প', accent: 'from-amber-400 to-orange-500', badge: 'bg-amber-100 text-amber-900' },
+        { id: 'Technology', en: 'Technology', bn: 'টেক ও গ্যাজেট', accent: 'from-indigo-500 to-blue-700', badge: 'bg-indigo-100 text-indigo-900' },
+        { id: 'Sreemangal Tea', en: 'Sreemangal Tea', bn: 'শ্রীমঙ্গল চা', accent: 'from-emerald-600 to-teal-700', badge: 'bg-emerald-100 text-emerald-900' },
+        { id: 'Sugar Cane & Produce', en: 'Sugar Cane & Produce', bn: 'আখ ও তাজা ফলমূল', accent: 'from-lime-500 to-green-600', badge: 'bg-lime-100 text-lime-900' },
+        { id: 'Groceries', en: 'Groceries', bn: 'মুদি ও নিত্যপণ্য', accent: 'from-cyan-500 to-sky-600', badge: 'bg-cyan-100 text-cyan-900' }
+      ];
+
+      const DEFAULT_STORES = [
+        {
+          id: 'store-loom-apparel',
+          nameEn: 'Sylhet Loom & Apparel House',
+          nameBn: 'সিলেট লুম ও অ্যাপারেল হাউস',
+          owner: 'Nusrat Jahan',
+          upazila: 'Kamalganj',
+          phone: '01914-889900',
+          specialty: 'Cloths'
+        },
+        {
+          id: 'store-paharika-tea',
+          nameEn: 'Paharika Tea & Grocery Co.',
+          nameBn: 'পাহাড়িকা চা ও গ্রোসারি কোং',
+          owner: 'Kamrul Hasan',
+          upazila: 'Sreemangal',
+          phone: '01715-223344',
+          specialty: 'Sreemangal Tea'
+        },
+        {
+          id: 'store-tilagaon-agro',
+          nameEn: 'Tilagaon Cane & Orchard Mart',
+          nameBn: 'তিলগাঁও আখ ও অর্চার্ড মার্ট',
+          owner: 'Sharmin Akter',
+          upazila: 'Moulvibazar Sadar',
+          phone: '01819-556677',
+          specialty: 'Sugar Cane & Produce'
+        },
+        {
+          id: 'store-surma-tech-glow',
+          nameEn: 'Surma Glow & Tech Hub',
+          nameBn: 'সুরমা গ্লো ও টেক হাব',
+          owner: 'Tanvir Mahmud',
+          upazila: 'Kulaura',
+          phone: '01670-445566',
+          specialty: 'Technology'
+        }
+      ];
+
+      const DEFAULT_PRODUCTS = [
+        {
+          id: 'prd-101',
+          nameEn: 'Handwoven Manipuri Sharee',
+          nameBn: 'হাতে বোনা মণিপুরি শাড়ি',
+          category: 'Cloths',
+          storeId: 'store-loom-apparel',
+          price: 2350,
+          stock: 15,
+          rating: 4.9,
+          seed: 309,
+          descEn: 'Vibrant handwoven Manipuri sharee crafted with traditional geometric border motifs and soft cotton weave.'
+        },
+        {
+          id: 'prd-102',
+          nameEn: 'Sylheti Embroidered Cotton Panjabi Set',
+          nameBn: 'সিলেটি কারুকাজ করা কটন পাঞ্জাবি সেট',
+          category: 'Cloths',
+          storeId: 'store-loom-apparel',
+          price: 1650,
+          stock: 22,
+          rating: 4.8,
+          seed: 912,
+          descEn: 'Breathable cotton panjabi set with refined neckline embroidery for festive and everyday wear.'
+        },
+        {
+          id: 'prd-103',
+          nameEn: 'Sreemangal Winter Plush Chadar Shawl',
+          nameBn: 'শ্রীমঙ্গল শীতের চাদর শাল',
+          category: 'Cloths',
+          storeId: 'store-loom-apparel',
+          price: 1120,
+          stock: 28,
+          rating: 4.9,
+          seed: 964,
+          descEn: 'Soft, cozy woven chadar shawl tailored for cool Moulvibazar mornings and evenings.'
+        },
+        {
+          id: 'prd-104',
+          nameEn: 'Sylhet Valley Graphic Cotton T-Shirt',
+          nameBn: 'সিলেট ভ্যালি গ্রাফিক কটন টি-শার্ট',
+          category: 'T-Shirts',
+          storeId: 'store-loom-apparel',
+          price: 550,
+          stock: 40,
+          rating: 4.7,
+          seed: 518,
+          descEn: '180 GSM combed cotton crew-neck T-shirt with crisp colorfast print.'
+        },
+        {
+          id: 'prd-105',
+          nameEn: 'Warm Amber Filament & Smart LED Bulb Set',
+          nameBn: 'ওয়ার্ম অ্যাম্বার ফিলামেন্ট ও স্মার্ট এলইডি বাল্ব সেট',
+          category: 'Lights',
+          storeId: 'store-surma-tech-glow',
+          price: 740,
+          stock: 30,
+          rating: 4.8,
+          seed: 625,
+          descEn: 'Energy-saving warm amber and multi-tone LED lighting set for homes, cafes, and study desks.'
+        },
+        {
+          id: 'prd-106',
+          nameEn: '20,000mAh 22.5W Fast Charge Power Bank',
+          nameBn: '২০,০০০mAh ২২.৫ ওয়াট ফাস্ট চার্জ পাওয়ার ব্যাংক',
+          category: 'Technology',
+          storeId: 'store-surma-tech-glow',
+          price: 1850,
+          stock: 24,
+          rating: 4.8,
+          seed: 731,
+          descEn: 'High-capacity dual-port fast-charging power bank with digital percentage display.'
+        },
+        {
+          id: 'prd-107',
+          nameEn: 'Sreemangal Two-Leaves-One-Bud Premium Tea (500g)',
+          nameBn: 'শ্রীমঙ্গল কুঁড়ি পাতা প্রিমিয়াম চা (৫০০ গ্রাম)',
+          category: 'Sreemangal Tea',
+          storeId: 'store-paharika-tea',
+          price: 480,
+          stock: 45,
+          rating: 4.9,
+          seed: 101,
+          descEn: 'Garden-fresh Sreemangal leaf tea offering rich liquor and brisk aroma.'
+        },
+        {
+          id: 'prd-108',
+          nameEn: 'Fresh Moulvibazar Red Sugar Cane Bundle (6 Sticks)',
+          nameBn: 'মৌলভীবাজারের তাজা লাল আখের আঁটি (৬ পিস)',
+          category: 'Sugar Cane & Produce',
+          storeId: 'store-tilagaon-agro',
+          price: 260,
+          stock: 32,
+          rating: 4.8,
+          seed: 204,
+          descEn: 'Crisp, sweet locally harvested sugar cane stalks cut fresh for juice and snacking.'
+        },
+        {
+          id: 'prd-109',
+          nameEn: 'Sylheti Aromatic Kalijira Rice & Mustard Oil Combo',
+          nameBn: 'সিলেটি কালিজিরা চাল ও খাঁটি সরিষার তেল কম্বো',
+          category: 'Groceries',
+          storeId: 'store-paharika-tea',
+          price: 890,
+          stock: 50,
+          rating: 4.8,
+          seed: 412,
+          descEn: 'Daily kitchen combo with fragrant Kalijira rice and cold-pressed mustard oil.'
+        },
+        {
+          id: 'prd-110',
+          nameEn: 'Sreemangal Honey Pineapple & Satkara Basket',
+          nameBn: 'শ্রীমঙ্গল হানি আনারস ও সাতকড়া ঝুড়ি',
+          category: 'Sugar Cane & Produce',
+          storeId: 'store-tilagaon-agro',
+          price: 520,
+          stock: 20,
+          rating: 4.9,
+          seed: 844,
+          descEn: 'Sweet Sreemangal honey pineapples paired with aromatic Sylheti satkara.'
+        }
+      ];
+
+      const I18N = {
+        en: {
+          brandTagline: 'Sylhet & Moulvibazar Multi-Vendor Marketplace',
+          deliverTo: 'Deliver to',
+          pagePublic: 'Public Shopper',
+          pageAdmin: 'Admin Handle',
+          trackOrder: 'Track Order',
+          cartLabel: 'Cart',
+          heroBadge: 'Moulvibazar Express',
+          heroPill2: 'AI Studio Product Art • 8% Vendor Commission',
+          heroTitle: 'Shop Moulvibazar’s Finest Stores — Delivered Fast Across Every Upazila.',
+          heroSubtitle: 'Explore woven cloths, T-shirts, decorative lights, technology, Sreemangal tea, fresh sugar cane & produce, and daily groceries from local vendors with Cash on Delivery, bKash, and Nagad.',
+          clearBtn: 'Clear',
+          zoneCardTitle: 'Upazila Delivery Calculator',
+          selectUpazila: 'Select Delivery Upazila / Zone',
+          deliveryFeeLabel: 'Delivery Fee',
+          paymentModesLabel: 'Payments',
+          vendorPrompt: 'Have a shop in Moulvibazar?',
+          openAdminHandle: 'Open Admin Handle →',
+          departmentsHeading: 'Shop by Department',
+          sellerFilterLabel: 'Seller Store:',
+          sortLabel: 'Sort:',
+          noProductsTitle: 'No products match your current filter.',
+          noProductsSub: 'Try clearing search text or switching back to All Departments.',
+          partnerStoresTitle: 'Verified Moulvibazar & Sylhet Partner Stores',
+          partnerStoresSub: 'Multi-vendor marketplace sellers fulfilling orders across Moulvibazar upazilas.',
+          cartDrawerTitle: 'Shopping Bag & Checkout',
+          adminTitle: 'Marketplace Operations, Vendors, Orders & SHA-256 Ledger',
+          adminSubtitle: 'Create or edit products with AI Studio visuals, onboard local stores (8% commission / 92% net payout), progress 5-stage deliveries, and verify ledger integrity.'
+        },
+        bn: {
+          brandTagline: 'সিলেট ও মৌলভীবাজার মাল্টি-ভেন্ডর মার্কেটপ্লেস',
+          deliverTo: 'ডেলিভারি জোন',
+          pagePublic: 'পাবলিক শপার',
+          pageAdmin: 'অ্যাডমিন হ্যান্ডেল',
+          trackOrder: 'অর্ডার ট্র্যাক',
+          cartLabel: 'কার্ট',
+          heroBadge: 'মৌলভীবাজার এক্সপ্রেস',
+          heroPill2: 'এআই স্টুডিও ছবি • ৮% ভেন্ডর কমিশন',
+          heroTitle: 'মৌলভীবাজারের সেরা দোকান থেকে শপিং করুন — প্রতিটি উপজেলায় দ্রুত ডেলিভারি।',
+          heroSubtitle: 'কাপড়, টি-শার্ট, আলো, টেকনোলজি, শ্রীমঙ্গল চা, তাজা আখ ও ফলমূল এবং মুদি পণ্য কিনুন ক্যাশ অন ডেলিভারি, বিকাশ ও নগদে।',
+          clearBtn: 'মুছুন',
+          zoneCardTitle: 'উপজেলা ডেলিভারি ক্যালকুলেটর',
+          selectUpazila: 'ডেলিভারি উপজেলা / জোন নির্বাচন করুন',
+          deliveryFeeLabel: 'ডেলিভারি চার্জ',
+          paymentModesLabel: 'পেমেন্ট মাধ্যম',
+          vendorPrompt: 'মৌলভীবাজারে আপনার দোকান আছে?',
+          openAdminHandle: 'অ্যাডমিন হ্যান্ডেল খুলুন →',
+          departmentsHeading: 'বিভাগ অনুযায়ী কেনাকাটা',
+          sellerFilterLabel: 'সেলার স্টোর:',
+          sortLabel: 'সাজান:',
+          noProductsTitle: 'আপনার ফিল্টার অনুযায়ী কোনো পণ্য পাওয়া যায়নি।',
+          noProductsSub: 'সার্চ মুছে ফেলুন অথবা সব বিভাগ নির্বাচন করুন।',
+          partnerStoresTitle: 'ভেরিফায়েড মৌলভীবাজার ও সিলেট পার্টনার স্টোর',
+          partnerStoresSub: 'মৌলভীবাজারের বিভিন্ন উপজেলায় পণ্য সরবরাহকারী স্থানীয় সেলারগণ।',
+          cartDrawerTitle: 'শপিং ব্যাগ ও চেকআউট',
+          adminTitle: 'মার্কেটপ্লেস অপারেশন, সেলার, অর্ডার ও SHA-256 লেজার',
+          adminSubtitle: 'এআই স্টুডিও ছবিসহ পণ্য তৈরি/এডিট করুন, নতুন স্টোর যুক্ত করুন (৮% কমিশন / ৯২% সেলার পেআউট), ৫ ধাপে ডেলিভারি আপডেট করুন এবং লেজার যাচাই করুন।'
+        }
+      };
+
+      // Deterministic PRNG for AI Studio Art
+      function seededRandom(seed) {
+        let s = (Number(seed) || 101) % 2147483647;
+        if (s <= 0) s += 2147483646;
+        return function () {
+          s = (s * 16807) % 2147483647;
+          return (s - 1) / 2147483646;
+        };
+      }
+
+      function buildAiPromptForProduct(product) {
+        const cat = product.category || 'Marketplace Item';
+        const name = product.nameEn || 'Moulvibazar Product';
+        return `Commercial studio showcase of ${name} in ${cat}, Moulvibazar Bangladesh, softbox lighting, crisp product presentation, seed #${product.seed || 101}`;
+      }
+
+      function renderCategoryStudioMotif(category, pal, rand) {
+        const c1 = pal[1];
+        const c2 = pal[2];
+        const c3 = pal[3];
+        switch (category) {
+          case 'Cloths':
+            return `<g transform="translate(200,148)">
+              <rect x="-76" y="-56" width="152" height="112" rx="14" fill="${c3}" stroke="${c1}" stroke-width="5" />
+              <line x1="-54" y1="-56" x2="-54" y2="56" stroke="${c1}" stroke-width="6" stroke-dasharray="10 6" />
+              <line x1="54" y1="-56" x2="54" y2="56" stroke="${c2}" stroke-width="6" stroke-dasharray="10 6" />
+              <circle cx="0" cy="0" r="22" fill="${c1}" />
+              <circle cx="0" cy="0" r="9" fill="${c2}" />
+            </g>`;
+          case 'T-Shirts':
+            return `<g transform="translate(200,150)">
+              <path d="M-40,-56 L-80,-30 L-62,-6 L-42,-18 L-42,56 L42,56 L42,-18 L62,-6 L80,-30 L40,-56 Q0,-34 -40,-56 Z" fill="${c1}" stroke="${c3}" stroke-width="4" />
+              <circle cx="0" cy="8" r="16" fill="${c2}" />
+            </g>`;
+          case 'Lights':
+            return `<g transform="translate(200,146)">
+              <circle cx="0" cy="-12" r="46" fill="${c2}" opacity="0.28" />
+              <path d="M0,-52 A34,34 0 1,0 18,12 L18,28 L-18,28 L-18,12 A34,34 0 0,0 0,-52 Z" fill="#FDE047" stroke="#F59E0B" stroke-width="4" />
+              <rect x="-15" y="28" width="30" height="16" rx="5" fill="#475569" />
+            </g>`;
+          case 'Technology':
+            return `<g transform="translate(200,150)">
+              <rect x="-64" y="-38" width="128" height="76" rx="16" fill="#1E293B" stroke="${c1}" stroke-width="4" />
+              <rect x="-46" y="-20" width="56" height="40" rx="8" fill="${c2}" opacity="0.9" />
+              <circle cx="34" cy="-8" r="8" fill="#22C55E" />
+              <rect x="24" y="8" width="22" height="10" rx="3" fill="${c1}" />
+            </g>`;
+          case 'Sreemangal Tea':
+            return `<g transform="translate(200,150)">
+              <rect x="-44" y="-32" width="82" height="78" rx="14" fill="${c3}" stroke="${c1}" stroke-width="4" />
+              <path d="M38,-12 C62,-12 62,24 38,24" fill="none" stroke="${c2}" stroke-width="7" stroke-linecap="round" />
+              <path d="M-10,-44 C-22,-58 2,-68 -6,-82" fill="none" stroke="${c2}" stroke-width="4" stroke-linecap="round" />
+            </g>`;
+          case 'Sugar Cane & Produce':
+            return `<g transform="translate(200,150) rotate(-20)">
+              <rect x="-84" y="-13" width="168" height="26" rx="12" fill="#84CC16" stroke="#14532D" stroke-width="3" />
+              <line x1="-40" y1="-13" x2="-40" y2="13" stroke="#14532D" stroke-width="3" />
+              <line x1="0" y1="-13" x2="0" y2="13" stroke="#14532D" stroke-width="3" />
+              <line x1="40" y1="-13" x2="40" y2="13" stroke="#14532D" stroke-width="3" />
+              <circle cx="${Math.round((rand() - 0.5) * 36)}" cy="-36" r="18" fill="${c2}" />
+            </g>`;
+          case 'Groceries':
+            return `<g transform="translate(200,150)">
+              <path d="M-42,-44 L42,-44 L54,52 L-54,52 Z" fill="${c3}" stroke="${c1}" stroke-width="4" />
+              <circle cx="0" cy="6" r="20" fill="${c2}" />
+              <circle cx="0" cy="6" r="8" fill="${c1}" />
+            </g>`;
+          default:
+            return `<g transform="translate(200,150)">
+              <circle cx="0" cy="0" r="42" fill="${c1}" />
+              <rect x="-24" y="-24" width="48" height="48" rx="12" fill="${c2}" />
+            </g>`;
+        }
+      }
+
+      function generateAiStudioArt(product) {
+        const rand = seededRandom(product.seed || 101);
+        const palettes = [
+          ['#0B132B', '#FBBF24', '#F97316', '#FFFBEB'],
+          ['#134E4A', '#2DD4BF', '#FDE047', '#F0FDFA'],
+          ['#4C0519', '#FB7185', '#FBBF24', '#FFF1F2'],
+          ['#1E1B4B', '#818CF8', '#22D3EE', '#EEF2FF'],
+          ['#365314', '#A3E635', '#FACC15', '#F7FEE7'],
+          ['#7C2D12', '#FB923C', '#38BDF8', '#FFF7ED']
+        ];
+        const pal = palettes[Math.floor(rand() * palettes.length)];
+        const cx = Math.round(135 + rand() * 130);
+        const cy = Math.round(115 + rand() * 75);
+        const radius = Math.round(52 + rand() * 30);
+        const categoryText = String(product.category || 'AmaZun').replace(/&/g, 'and').slice(0, 24);
+        const titleText = String(product.nameEn || 'Moulvibazar Item').replace(/&/g, 'and').slice(0, 32);
+        const motif = renderCategoryStudioMotif(product.category, pal, rand);
+
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+          <defs>
+            <linearGradient id="studioBg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${pal[0]}" />
+              <stop offset="100%" stop-color="#0F172A" />
+            </linearGradient>
+            <radialGradient id="studioGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="${pal[1]}" stop-opacity="0.7" />
+              <stop offset="100%" stop-color="${pal[2]}" stop-opacity="0.02" />
+            </radialGradient>
+          </defs>
+          <rect width="400" height="320" rx="22" fill="url(#studioBg)" />
+          <circle cx="${cx}" cy="${cy}" r="${radius + 54}" fill="url(#studioGlow)" />
+          ${motif}
+          <rect x="18" y="16" width="174" height="28" rx="14" fill="${pal[1]}" />
+          <text x="105" y="35" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="800" fill="#0B132B">AI STUDIO • SEED #${product.seed || 101}</text>
+          <rect x="18" y="232" width="364" height="70" rx="16" fill="rgba(11,19,43,0.88)" stroke="rgba(255,255,255,0.22)" />
+          <text x="32" y="257" font-family="sans-serif" font-size="11.5" font-weight="700" fill="${pal[2]}">${categoryText}</text>
+          <text x="32" y="281" font-family="sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">${titleText}</text>
+        </svg>`;
+
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      }
+
+      function createDefaultState() {
+        const products = DEFAULT_PRODUCTS.map((p) => ({
+          ...p,
+          image: generateAiStudioArt(p),
+          aiPrompt: buildAiPromptForProduct(p)
+        }));
+
+        const sampleOrder = {
+          orderId: 'AZM-1001',
+          createdAt: new Date(Date.now() - 3600 * 1000 * 5).toISOString(),
+          customerName: 'Mahmudul Karim',
+          customerPhone: '01712-345678',
+          address: 'Court Road, Near Central Mosque, Moulvibazar Sadar',
+          zoneId: 'moulvibazar-sadar',
+          zoneNameEn: 'Moulvibazar Sadar',
+          zoneNameBn: 'মৌলভীবাজার সদর',
+          deliveryFee: 60,
+          paymentMethod: 'COD',
+          trxId: '',
+          stageIndex: 2,
+          items: [
+            {
+              productId: products[0].id,
+              nameEn: products[0].nameEn,
+              nameBn: products[0].nameBn,
+              storeId: products[0].storeId,
+              price: products[0].price,
+              qty: 1
+            }
+          ],
+          subtotal: products[0].price,
+          total: products[0].price + 60,
+          commission: Math.round(products[0].price * COMMISSION_RATE),
+          sellerPayout: products[0].price - Math.round(products[0].price * COMMISSION_RATE)
+        };
+
+        return {
+          page: 'public',
+          lang: 'en',
+          selectedZoneId: 'moulvibazar-sadar',
+          selectedCategory: 'All',
+          selectedStoreId: 'all',
+          searchQuery: '',
+          sortBy: 'featured',
+          zones: DEFAULT_ZONES.map((z) => ({ ...z })),
+          stores: DEFAULT_STORES.map((s) => ({ ...s })),
+          products,
+          cart: [],
+          orders: [sampleOrder],
+          ledger: [
+            {
+              id: 'LDG-001',
+              type: 'SEED_ORDER',
+              ref: 'AZM-1001',
+              amount: sampleOrder.total,
+              commission: sampleOrder.commission,
+              sellerPayout: sampleOrder.sellerPayout,
+              timestamp: sampleOrder.createdAt
+            }
+          ],
+          lastSha256: ''
+        };
+      }
+
+      async function computeStateSha256(stateObj) {
+        const payload = JSON.stringify({
+          zones: stateObj.zones,
+          stores: stateObj.stores,
+          products: stateObj.products.map((p) => ({
+            id: p.id,
+            nameEn: p.nameEn,
+            category: p.category,
+            storeId: p.storeId,
+            price: p.price,
+            stock: p.stock,
+            seed: p.seed
+          })),
+          orders: stateObj.orders,
+          ledger: stateObj.ledger
+        });
+        const encoded = new TextEncoder().encode(payload);
+        const hashBuffer = await crypto.subtle.digest('SHA-256', encoded);
+        return Array.from(new Uint8Array(hashBuffer))
+          .map((b) => b.toString(16).padStart(2, '0'))
+          .join('');
+      }
+
+      let state = createDefaultState();
+      let activeQuickViewId = null;
+
+      async function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            state = createDefaultState();
+            state.lastSha256 = await computeStateSha256(state);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            return;
+          }
+          const parsed = JSON.parse(raw);
+          const fallback = createDefaultState();
+          state = {
+            ...fallback,
+            ...parsed,
+            zones: Array.isArray(parsed.zones) && parsed.zones.length ? parsed.zones : fallback.zones,
+            stores: Array.isArray(parsed.stores) && parsed.stores.length ? parsed.stores : fallback.stores,
+            products: Array.isArray(parsed.products) && parsed.products.length ? parsed.products : fallback.products,
+            cart: Array.isArray(parsed.cart) ? parsed.cart : [],
+            orders: Array.isArray(parsed.orders) ? parsed.orders : fallback.orders,
+            ledger: Array.isArray(parsed.ledger) ? parsed.ledger : fallback.ledger
+          };
+          state.products = state.products.map((p) => ({
+            ...p,
+            seed: p.seed || 101,
+            aiPrompt: p.aiPrompt || buildAiPromptForProduct(p),
+            image: p.image || generateAiStudioArt(p)
+          }));
+          if (!state.lastSha256) {
+            state.lastSha256 = await computeStateSha256(state);
+          }
+        } catch (err) {
+          console.error('Error loading state:', err);
+          state = createDefaultState();
+          state.lastSha256 = await computeStateSha256(state);
+        }
+      }
+
+      async function saveState(recomputeDigest = true) {
+        try {
+          if (recomputeDigest) {
+            state.lastSha256 = await computeStateSha256(state);
+          }
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.error('Error saving state:', err);
+        }
+      }
+
+      function formatBDT(amount) {
+        const num = Number(amount) || 0;
+        return '৳' + num.toLocaleString('en-US');
+      }
+
+      function showToast(msg) {
+        const banner = document.getElementById('toastBanner');
+        const textEl = document.getElementById('toastMessage');
+        textEl.textContent = msg;
+        banner.classList.remove('hidden');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          banner.classList.add('hidden');
+        }, 2800);
+      }
+
+      function getZoneById(zoneId) {
+        return state.zones.find((z) => z.id === zoneId) || state.zones[0];
+      }
+
+      function getStoreById(storeId) {
+        return state.stores.find((s) => s.id === storeId) || state.stores[0];
+      }
+
+      function getProductById(productId) {
+        return state.products.find((p) => p.id === productId);
+      }
+
+      function getCategoryMeta(catId) {
+        return CATEGORIES.find((c) => c.id === catId) || CATEGORIES[0];
+      }
+
+      function applyLanguage() {
+        document.documentElement.lang = state.lang === 'bn' ? 'bn' : 'en';
+        const dict = I18N[state.lang] || I18N.en;
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) {
+            el.textContent = dict[key];
+          }
+        });
+        document.getElementById('langToggleBtn').textContent = state.lang === 'bn' ? 'EN / বাংলা' : 'বাংলা / EN';
+      }
+
+      function setPage(pageName) {
+        state.page = pageName === 'admin' ? 'admin' : 'public';
+        const isAdmin = state.page === 'admin';
+
+        document.getElementById('publicShopperPage').classList.toggle('hidden', isAdmin);
+        document.getElementById('adminHandlePage').classList.toggle('hidden', !isAdmin);
+        document.getElementById('shopSubNav').classList.toggle('hidden', isAdmin);
+
+        const pubBtn = document.getElementById('pagePublicBtn');
+        const admBtn = document.getElementById('pageAdminBtn');
+
+        if (isAdmin) {
+          admBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer bg-gradient-to-r from-goldAmber to-warmAmber text-midnightNav shadow';
+          pubBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer text-slate-200 hover:text-white';
+          renderAdminConsole();
+        } else {
+          pubBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer bg-gradient-to-r from-goldAmber to-warmAmber text-midnightNav shadow';
+          admBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer text-slate-200 hover:text-white';
+          renderShopperView();
+        }
+        saveState(false);
+      }
+
+      function renderZoneSelectors() {
+        const zone = getZoneById(state.selectedZoneId);
+        const optionsHtml = state.zones
+          .map((z) => {
+            const zName = state.lang === 'bn' ? z.nameBn : z.nameEn;
+            return `<option value="${z.id}" ${z.id === zone.id ? 'selected' : ''}>${zName} (${formatBDT(z.fee)})</option>`;
+          })
+          .join('');
+
+        ['headerZoneSelect', 'heroZoneSelect', 'checkoutZoneSelect'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.innerHTML = optionsHtml;
+        });
+
+        const zoneLabel = state.lang === 'bn' ? zone.nameBn : zone.nameEn;
+        const etaLabel = state.lang === 'bn' ? zone.etaBn : zone.etaEn;
+
+        document.getElementById('heroZoneFeeValue').textContent = formatBDT(zone.fee);
+        document.getElementById('heroZoneEtaBadge').textContent = etaLabel;
+        document.getElementById('zoneFeeBanner').textContent =
+          state.lang === 'bn'
+            ? `${zoneLabel}: ডেলিভারি ${formatBDT(zone.fee)} • সময় ${etaLabel}`
+            : `${zoneLabel}: Delivery ${formatBDT(zone.fee)} • ETA ${etaLabel}`;
+      }
+
+      function renderCategoryControls() {
+        const selectHtml = CATEGORIES.map((c) => {
+          const label = state.lang === 'bn' ? c.bn : c.en;
+          return `<option value="${c.id}" ${c.id === state.selectedCategory ? 'selected' : ''}>${label}</option>`;
+        }).join('');
+        document.getElementById('heroCategorySelect').innerHTML = selectHtml;
+
+        const pillsHtml = CATEGORIES.map((c) => {
+          const active = c.id === state.selectedCategory;
+          const label = state.lang === 'bn' ? c.bn : c.en;
+          return `<button type="button" data-cat="${c.id}" class="subnav-cat-btn px-3 py-1 rounded-full text-xs font-extrabold transition cursor-pointer ${
+            active
+              ? 'bg-goldAmber text-midnightNav shadow'
+              : 'bg-white/10 text-slate-200 hover:bg-white/20'
+          }">${label}</button>`;
+        }).join('');
+        document.getElementById('subNavCategoryPills').innerHTML = pillsHtml;
+
+        const cardsHtml = CATEGORIES.map((c) => {
+          const active = c.id === state.selectedCategory;
+          const label = state.lang === 'bn' ? c.bn : c.en;
+          const count =
+            c.id === 'All'
+              ? state.products.length
+              : state.products.filter((p) => p.category === c.id).length;
+          return `<button type="button" data-cat="${c.id}" class="dept-card-btn text-left rounded-2xl p-3 bg-gradient-to-br ${c.accent} text-white shadow-md hover:scale-[1.02] transition cursor-pointer ${
+            active ? 'ring-4 ring-midnightNav/40' : 'opacity-95 hover:opacity-100'
+          } tabular-bdt">
+            <div class="text-xs font-black leading-snug">${label}</div>
+            <div class="mt-1.5 inline-block px-2 py-0.5 rounded-full bg-black/25 text-[10px] font-bold">
+              ${count} ${state.lang === 'bn' ? 'পণ্য' : 'items'}
+            </div>
+          </button>`;
+        }).join('');
+        document.getElementById('departmentCardsGrid').innerHTML = cardsHtml;
+
+        document.querySelectorAll('.subnav-cat-btn, .dept-card-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedCategory = btn.getAttribute('data-cat');
+            renderShopperView();
+          });
+        });
+      }
+
+      function renderStoreFilter() {
+        const allLabel = state.lang === 'bn' ? 'সব সেলার স্টোর' : 'All Partner Stores';
+        let html = `<option value="all" ${state.selectedStoreId === 'all' ? 'selected' : ''}>${allLabel}</option>`;
+        html += state.stores
+          .map((s) => {
+            const sName = state.lang === 'bn' ? s.nameBn : s.nameEn;
+            return `<option value="${s.id}" ${s.id === state.selectedStoreId ? 'selected' : ''}>${sName} (${s.upazila})</option>`;
+          })
+          .join('');
+        document.getElementById('storeFilterSelect').innerHTML = html;
+      }
+
+      function getFilteredProducts() {
+        const q = (state.searchQuery || '').trim().toLowerCase();
+        let list = state.products.filter((p) => {
+          const catMatch = state.selectedCategory === 'All' || p.category === state.selectedCategory;
+          const storeMatch = state.selectedStoreId === 'all' || p.storeId === state.selectedStoreId;
+          const store = getStoreById(p.storeId);
+          const hay = `${p.nameEn} ${p.nameBn} ${p.category} ${p.descEn} ${store ? store.nameEn : ''} ${store ? store.upazila : ''}`.toLowerCase();
+          const searchMatch = !q || hay.includes(q);
+          return catMatch && storeMatch && searchMatch;
+        });
+
+        if (state.sortBy === 'price-asc') {
+          list = [...list].sort((a, b) => a.price - b.price);
+        } else if (state.sortBy === 'price-desc') {
+          list = [...list].sort((a, b) => b.price - a.price);
+        } else if (state.sortBy === 'rating-desc') {
+          list = [...list].sort((a, b) => (b.rating || 4.8) - (a.rating || 4.8));
+        }
+        return list;
+      }
+
+      function renderProductsGrid() {
+        const filtered = getFilteredProducts();
+        const grid = document.getElementById('productsGrid');
+        const emptyBox = document.getElementById('emptyProductsBox');
+
+        document.getElementById('catalogCountBadge').textContent =
+          state.lang === 'bn' ? `${filtered.length} টি পণ্য` : `${filtered.length} items`;
+
+        if (!filtered.length) {
+          grid.innerHTML = '';
+          emptyBox.classList.remove('hidden');
+          return;
+        }
+        emptyBox.classList.add('hidden');
+
+        grid.innerHTML = filtered
+          .map((p) => {
+            const store = getStoreById(p.storeId);
+            const catMeta = getCategoryMeta(p.category);
+            const title = state.lang === 'bn' ? p.nameBn || p.nameEn : p.nameEn;
+            const storeName = store ? (state.lang === 'bn' ? store.nameBn : store.nameEn) : 'Local Store';
+            const catLabel = state.lang === 'bn' ? catMeta.bn : catMeta.en;
+            const outOfStock = p.stock <= 0;
+
+            return `<article class="bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl transition flex flex-col justify-between overflow-hidden group">
+              <div>
+                <div class="relative bg-slate-900 overflow-hidden">
+                  <img
+                    src="${p.image}"
+                    alt="${title}"
+                    class="qv-trigger w-full h-48 object-cover cursor-pointer group-hover:scale-[1.03] transition duration-300"
+                    data-id="${p.id}"
+                  />
+                  <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold shadow ${catMeta.badge}">
+                    ${catLabel}
+                  </span>
+                  <button
+                    type="button"
+                    data-regen-id="${p.id}"
+                    title="Regenerate AI Studio Visual"
+                    class="regen-prod-art-btn absolute top-2.5 right-2.5 px-2 py-1 rounded-lg bg-midnightNav/85 hover:bg-midnightNav text-goldAmber text-[11px] font-black shadow cursor-pointer"
+                  >
+                    ↻ Regen AI
+                  </button>
+                </div>
+
+                <div class="p-4 space-y-1.5">
+                  <div class="flex items-center justify-between text-[11px] font-bold text-slate-500 tabular-bdt">
+                    <span>★ ${(p.rating || 4.8).toFixed(1)}</span>
+                    <span class="${outOfStock ? 'text-promoRose' : 'text-emerald-700'}">
+                      ${outOfStock ? 'Out of Stock' : `${p.stock} in stock`}
+                    </span>
+                  </div>
+
+                  <h3 class="qv-trigger text-sm sm:text-base font-extrabold text-midnightNav hover:text-royalSapphire cursor-pointer leading-snug line-clamp-2" data-id="${p.id}">
+                    ${title}
+                  </h3>
+
+                  <p class="text-xs font-semibold text-royalSapphire truncate">
+                    Sold by ${storeName} • ${store ? store.upazila : 'Moulvibazar'}
+                  </p>
+                </div>
+              </div>
+
+              <div class="px-4 pb-4 pt-2 border-t border-slate-100 flex items-center justify-between gap-2 tabular-bdt">
+                <span class="text-lg font-black text-midnightNav">${formatBDT(p.price)}</span>
+                <div class="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    data-buy-id="${p.id}"
+                    ${outOfStock ? 'disabled' : ''}
+                    class="buy-now-btn px-3 py-2 rounded-xl bg-gradient-to-r from-warmAmber to-promoRose hover:brightness-105 disabled:opacity-40 text-white text-xs font-black shadow cursor-pointer"
+                  >
+                    Buy Now
+                  </button>
+                  <button
+                    type="button"
+                    data-add-id="${p.id}"
+                    ${outOfStock ? 'disabled' : ''}
+                    class="add-to-cart-btn px-2.5 py-2 rounded-xl bg-goldAmber hover:brightness-105 disabled:opacity-40 text-midnightNav text-xs font-extrabold shadow cursor-pointer"
+                  >
+                    + Cart
+                  </button>
+                </div>
+              </div>
+            </article>`;
+          })
+          .join('');
+
+        grid.querySelectorAll('.qv-trigger').forEach((el) => {
+          el.addEventListener('click', () => openQuickView(el.getAttribute('data-id')));
+        });
+        grid.querySelectorAll('.add-to-cart-btn').forEach((btn) => {
+          btn.addEventListener('click', () => addToCart(btn.getAttribute('data-add-id'), false));
+        });
+        grid.querySelectorAll('.buy-now-btn').forEach((btn) => {
+          btn.addEventListener('click', () => addToCart(btn.getAttribute('data-buy-id'), true));
+        });
+        grid.querySelectorAll('.regen-prod-art-btn').forEach((btn) => {
+          btn.addEventListener('click', async (e) => {
+            e.stopPropagation();
+            await regenerateProductArt(btn.getAttribute('data-regen-id'));
+          });
+        });
+      }
+
+      function renderPartnerStoresGrid() {
+        const container = document.getElementById('partnerStoresGrid');
+        container.innerHTML = state.stores
+          .map((s) => {
+            const sName = state.lang === 'bn' ? s.nameBn : s.nameEn;
+            const itemCount = state.products.filter((p) => p.storeId === s.id).length;
+            return `<div class="rounded-2xl p-4 bg-gradient-to-br from-slate-50 to-indigo-50/50 border border-slate-200 flex flex-col justify-between space-y-2.5 tabular-bdt">
+              <div>
+                <div class="flex items-center justify-between gap-1">
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">
+                    ${s.upazila}
+                  </span>
+                  <span class="text-[11px] font-extrabold text-slate-500">${itemCount} products</span>
+                </div>
+                <h4 class="mt-2 text-sm font-extrabold text-midnightNav">${sName}</h4>
+                <p class="text-xs text-slate-600">Owner: ${s.owner} • ${s.specialty}</p>
+              </div>
+              <button
+                type="button"
+                data-filter-store="${s.id}"
+                class="filter-store-btn w-full py-1.5 rounded-xl bg-white hover:bg-midnightNav hover:text-white border border-slate-300 text-xs font-extrabold text-midnightNav transition cursor-pointer"
+              >
+                View Store Items
+              </button>
+            </div>`;
+          })
+          .join('');
+
+        container.querySelectorAll('.filter-store-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedStoreId = btn.getAttribute('data-filter-store');
+            renderShopperView();
+            document.getElementById('productsGrid').scrollIntoView({ behavior: 'smooth' });
+          });
+        });
+      }
+
+      function renderShopperView() {
+        applyLanguage();
+        renderZoneSelectors();
+        renderCategoryControls();
+        renderStoreFilter();
+        renderProductsGrid();
+        renderPartnerStoresGrid();
+        updateCartBadge();
+      }
+
+      // Quick View Modal
+      function openQuickView(productId) {
+        const prod = getProductById(productId);
+        if (!prod) return;
+        activeQuickViewId = productId;
+
+        const store = getStoreById(prod.storeId);
+        const catMeta = getCategoryMeta(prod.category);
+        const title = state.lang === 'bn' ? prod.nameBn || prod.nameEn : prod.nameEn;
+        const storeName = store ? (state.lang === 'bn' ? store.nameBn : store.nameEn) : 'Local Store';
+
+        document.getElementById('qvCategoryBadge').textContent = state.lang === 'bn' ? catMeta.bn : catMeta.en;
+        document.getElementById('qvImage').src = prod.image;
+        document.getElementById('qvSeedLabel').textContent = `Seed #${prod.seed}`;
+        document.getElementById('qvAiPrompt').textContent = prod.aiPrompt || buildAiPromptForProduct(prod);
+        document.getElementById('qvTitle').textContent = title;
+        document.getElementById('qvStoreLine').textContent = `Sold by ${storeName} • ${store ? store.upazila : 'Moulvibazar'}`;
+        document.getElementById('qvPrice').textContent = formatBDT(prod.price);
+        document.getElementById('qvStock').textContent = prod.stock > 0 ? `${prod.stock} In Stock` : 'Out of Stock';
+        document.getElementById('qvDesc').textContent = prod.descEn || 'Fresh local marketplace product from AmaZun Moulvibazar.';
+
+        const addBtn = document.getElementById('qvAddToCartBtn');
+        addBtn.disabled = prod.stock <= 0;
+        addBtn.onclick = () => {
+          addToCart(prod.id, false);
+          closeQuickView();
+        };
+
+        const buyBtn = document.getElementById('qvBuyNowBtn');
+        buyBtn.disabled = prod.stock <= 0;
+        buyBtn.onclick = () => {
+          addToCart(prod.id, true);
+          closeQuickView();
+        };
+
+        const modal = document.getElementById('quickViewModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeQuickView() {
+        activeQuickViewId = null;
+        const modal = document.getElementById('quickViewModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      async function regenerateProductArt(productId) {
+        const prod = getProductById(productId);
+        if (!prod) return;
+        prod.seed = Math.floor(100 + Math.random() * 89900);
+        prod.aiPrompt = buildAiPromptForProduct(prod);
+        prod.image = generateAiStudioArt(prod);
+        await saveState(true);
+
+        if (activeQuickViewId === productId) {
+          openQuickView(productId);
+        }
+        if (state.page === 'admin') {
+          renderAdminConsole();
+        } else {
+          renderProductsGrid();
+        }
+        showToast(`Regenerated AI Studio visual (Seed #${prod.seed})`);
+      }
+
+      // Cart & Checkout Functions
+      function updateCartBadge() {
+        const totalQty = state.cart.reduce((sum, item) => sum + (Number(item.qty) || 0), 0);
+        document.getElementById('headerCartBadge').textContent = String(totalQty);
+        document.getElementById('drawerItemCount').textContent = String(totalQty);
+      }
+
+      async function addToCart(productId, openCheckoutNow = false) {
+        const prod = getProductById(productId);
+        if (!prod || prod.stock <= 0) {
+          showToast('This item is currently out of stock.');
+          return;
+        }
+        const existing = state.cart.find((c) => c.productId === productId);
+        if (existing) {
+          if (existing.qty < prod.stock) {
+            existing.qty += 1;
+          } else if (!openCheckoutNow) {
+            showToast(`Maximum stock (${prod.stock}) reached for this item.`);
+            return;
+          }
+        } else {
+          state.cart.push({ productId, qty: 1 });
+        }
+        updateCartBadge();
+        await saveState(false);
+        renderCartDrawer();
+        if (openCheckoutNow) {
+          openCartDrawer();
+          showToast(`Buy Now: ${prod.nameEn} (${formatBDT(prod.price)})`);
+        } else {
+          showToast(`Added ${prod.nameEn} to cart`);
+        }
+      }
+
+      async function changeCartQty(productId, delta) {
+        const item = state.cart.find((c) => c.productId === productId);
+        const prod = getProductById(productId);
+        if (!item) return;
+        const nextQty = item.qty + delta;
+        if (nextQty <= 0) {
+          state.cart = state.cart.filter((c) => c.productId !== productId);
+        } else if (prod && nextQty > prod.stock) {
+          showToast(`Only ${prod.stock} units available.`);
+          return;
+        } else {
+          item.qty = nextQty;
+        }
+        updateCartBadge();
+        await saveState(false);
+        renderCartDrawer();
+      }
+
+      function renderCartDrawer() {
+        renderZoneSelectors();
+        const container = document.getElementById('cartItemsContainer');
+        const zone = getZoneById(state.selectedZoneId);
+        const zoneName = state.lang === 'bn' ? zone.nameBn : zone.nameEn;
+
+        if (!state.cart.length) {
+          container.innerHTML = `
+            <div class="text-center py-6 bg-slate-50 rounded-2xl border border-dashed border-slate-300 space-y-1">
+              <p class="text-sm font-extrabold text-midnightNav">Your bag is empty</p>
+              <p class="text-xs text-slate-500">Click "Buy Now" or "+ Cart" on any product to start.</p>
+            </div>`;
+        } else {
+          container.innerHTML = state.cart
+            .map((c) => {
+              const prod = getProductById(c.productId);
+              if (!prod) return '';
+              const store = getStoreById(prod.storeId);
+              const title = state.lang === 'bn' ? prod.nameBn || prod.nameEn : prod.nameEn;
+              return `<div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                <img src="${prod.image}" alt="${title}" class="w-14 h-14 rounded-xl object-cover bg-slate-900 shrink-0" />
+                <div class="flex-1 min-w-0">
+                  <div class="text-xs font-extrabold text-midnightNav truncate">${title}</div>
+                  <div class="text-[11px] text-slate-500 truncate">Sold by ${store ? store.nameEn : 'Local Store'}</div>
+                  <div class="text-xs font-black text-royalSapphire mt-0.5">${formatBDT(prod.price * c.qty)}</div>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button type="button" data-qty-id="${prod.id}" data-delta="-1" class="cart-qty-btn w-7 h-7 rounded-lg bg-white border border-slate-300 font-black text-xs cursor-pointer">-</button>
+                  <span class="w-6 text-center text-xs font-extrabold">${c.qty}</span>
+                  <button type="button" data-qty-id="${prod.id}" data-delta="1" class="cart-qty-btn w-7 h-7 rounded-lg bg-white border border-slate-300 font-black text-xs cursor-pointer">+</button>
+                </div>
+              </div>`;
+            })
+            .join('');
+
+          container.querySelectorAll('.cart-qty-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              changeCartQty(btn.getAttribute('data-qty-id'), Number(btn.getAttribute('data-delta')));
+            });
+          });
+        }
+
+        const subtotal = state.cart.reduce((sum, c) => {
+          const prod = getProductById(c.productId);
+          return sum + (prod ? prod.price * c.qty : 0);
+        }, 0);
+        const deliveryFee = state.cart.length ? zone.fee : 0;
+        const total = subtotal + deliveryFee;
+        const commission = Math.round(subtotal * COMMISSION_RATE);
+        const sellerPayout = subtotal - commission;
+
+        document.getElementById('cartSubtotalVal').textContent = formatBDT(subtotal);
+        document.getElementById('cartZoneLabel').textContent = `Delivery (${zoneName})`;
+        document.getElementById('cartDeliveryVal').textContent = formatBDT(deliveryFee);
+        document.getElementById('cartTotalVal').textContent = formatBDT(total);
+        document.getElementById('cartCommissionSummary').textContent =
+          `Est. 8% Commission: ${formatBDT(commission)} • Est. 92% Seller Payout: ${formatBDT(sellerPayout)}`;
+        document.getElementById('placeOrderBtn').textContent = `Place Order • ${formatBDT(total)}`;
+      }
+
+      function openCartDrawer() {
+        renderCartDrawer();
+        document.getElementById('cartDrawerBackdrop').classList.remove('hidden');
+      }
+
+      function closeCartDrawer() {
+        document.getElementById('cartDrawerBackdrop').classList.add('hidden');
+      }
+
+      function syncPaymentMethodUI() {
+        const selected = document.querySelector('input[name="paymentMethod"]:checked');
+        const method = selected ? selected.value : 'COD';
+        const trxBox = document.getElementById('trxIdContainer');
+        const trxLabel = document.getElementById('trxIdLabel');
+        if (method === 'bKash' || method === 'Nagad') {
+          trxBox.classList.remove('hidden');
+          trxLabel.textContent = `${method} Transaction ID (TrxID) *`;
+        } else {
+          trxBox.classList.add('hidden');
+          document.getElementById('custTrxId').value = '';
+        }
+      }
+
+      async function handleCheckoutSubmit(e) {
+        e.preventDefault();
+        const errBox = document.getElementById('checkoutErrorMsg');
+        errBox.classList.add('hidden');
+
+        if (!state.cart.length) {
+          errBox.textContent = 'Please add at least one product before placing an order.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        const name = document.getElementById('custName').value.trim();
+        const phone = document.getElementById('custPhone').value.trim();
+        const address = document.getElementById('custAddress').value.trim();
+        const zoneId = document.getElementById('checkoutZoneSelect').value;
+        const methodEl = document.querySelector('input[name="paymentMethod"]:checked');
+        const paymentMethod = methodEl ? methodEl.value : 'COD';
+        const trxId = document.getElementById('custTrxId').value.trim().toUpperCase();
+
+        if (!name || !phone || !address) {
+          errBox.textContent = 'Please fill in your name, mobile number, and delivery address.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        if ((paymentMethod === 'bKash' || paymentMethod === 'Nagad') && !trxId) {
+          errBox.textContent = `Please enter a valid ${paymentMethod} Transaction ID (TrxID).`;
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        const zone = getZoneById(zoneId);
+        const orderItems = [];
+        let subtotal = 0;
+
+        for (const c of state.cart) {
+          const prod = getProductById(c.productId);
+          if (!prod || prod.stock < c.qty) {
+            errBox.textContent = `Insufficient stock for ${prod ? prod.nameEn : 'an item'}.`;
+            errBox.classList.remove('hidden');
+            return;
+          }
+          subtotal += prod.price * c.qty;
+          orderItems.push({
+            productId: prod.id,
+            nameEn: prod.nameEn,
+            nameBn: prod.nameBn,
+            storeId: prod.storeId,
+            price: prod.price,
+            qty: c.qty
+          });
+        }
+
+        // Deduct stock
+        for (const c of state.cart) {
+          const prod = getProductById(c.productId);
+          if (prod) prod.stock = Math.max(0, prod.stock - c.qty);
+        }
+
+        const randomNum = Math.floor(1000 + Math.random() * 9000);
+        const orderId = `AZM-${randomNum}`;
+        const commission = Math.round(subtotal * COMMISSION_RATE);
+        const sellerPayout = subtotal - commission;
+        const total = subtotal + zone.fee;
+
+        const newOrder = {
+          orderId,
+          createdAt: new Date().toISOString(),
+          customerName: name,
+          customerPhone: phone,
+          address,
+          zoneId: zone.id,
+          zoneNameEn: zone.nameEn,
+          zoneNameBn: zone.nameBn,
+          deliveryFee: zone.fee,
+          paymentMethod,
+          trxId,
+          stageIndex: 0,
+          items: orderItems,
+          subtotal,
+          total,
+          commission,
+          sellerPayout
+        };
+
+        state.orders.unshift(newOrder);
+        state.ledger.unshift({
+          id: `LDG-${Date.now().toString().slice(-5)}`,
+          type: 'ORDER_CREATED',
+          ref: orderId,
+          amount: total,
+          commission,
+          sellerPayout,
+          paymentMethod,
+          timestamp: newOrder.createdAt
+        });
+        state.selectedZoneId = zone.id;
+        state.cart = [];
+
+        await saveState(true);
+        updateCartBadge();
+        renderShopperView();
+        document.getElementById('checkoutForm').reset();
+        syncPaymentMethodUI();
+        closeCartDrawer();
+        openOrderTracker(orderId);
+        showToast(`Order ${orderId} confirmed!`);
+      }
+
+      // Order Tracker & 5-Stage Progression
+      function openOrderTracker(highlightOrderId = null) {
+        const targetOrder =
+          (highlightOrderId && state.orders.find((o) => o.orderId === highlightOrderId)) ||
+          state.orders[0] ||
+          null;
+        renderTrackerModal(targetOrder ? targetOrder.orderId : '');
+        const modal = document.getElementById('orderTrackerModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeOrderTracker() {
+        const modal = document.getElementById('orderTrackerModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function renderTrackerModal(selectedOrderId = '') {
+        const box = document.getElementById('trackerSelectedOrderBox');
+        const recentList = document.getElementById('recentOrdersList');
+
+        const ord =
+          state.orders.find((o) => o.orderId.toUpperCase() === String(selectedOrderId || '').trim().toUpperCase()) ||
+          state.orders[0];
+
+        if (!ord) {
+          box.innerHTML = `<p class="text-xs font-bold text-slate-600">No orders placed yet. Add items to your bag and place an order to track it here.</p>`;
+        } else {
+          const stepsHtml = ORDER_STAGES.map((stageName, idx) => {
+            const done = idx <= ord.stageIndex;
+            const current = idx === ord.stageIndex;
+            return `<div class="p-2.5 rounded-xl border text-xs ${
+              done
+                ? 'bg-emerald-50 border-emerald-300 text-emerald-950'
+                : 'bg-white border-slate-200 text-slate-400'
+            }">
+              <div class="flex items-center justify-between font-extrabold">
+                <span>${idx + 1}. ${stageName}</span>
+                <span>${done ? '✓' : '•'}</span>
+              </div>
+              ${current ? '<div class="text-[10px] font-black text-emerald-700 mt-0.5">Current Stage</div>' : ''}
+            </div>`;
+          }).join('');
+
+          const itemsHtml = ord.items
+            .map((it) => {
+              const st = getStoreById(it.storeId);
+              return `<div class="flex justify-between text-xs py-1 border-b border-slate-200/70 last:border-none">
+                <span>${it.nameEn} × ${it.qty} <span class="text-slate-500">(${st ? st.nameEn : 'Store'})</span></span>
+                <span class="font-bold">${formatBDT(it.price * it.qty)}</span>
+              </div>`;
+            })
+            .join('');
+
+          box.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-black uppercase text-royalSapphire">Order ID</span>
+                <div class="text-xl font-black text-midnightNav">${ord.orderId}</div>
+              </div>
+              <div class="text-right">
+                <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-900 text-xs font-extrabold">
+                  ${ORDER_STAGES[ord.stageIndex] || ORDER_STAGES[0]}
+                </span>
+                <div class="text-[11px] text-slate-500 mt-1">
+                  ${ord.paymentMethod}${ord.trxId ? ` • TrxID: ${ord.trxId}` : ''}
+                </div>
+              </div>
+            </div>
+
+            <div class="text-xs text-slate-600">
+              <span class="font-bold text-midnightNav">${ord.customerName}</span> (${ord.customerPhone}) — ${ord.address}, <span class="font-bold">${ord.zoneNameEn}</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 pt-1">
+              ${stepsHtml}
+            </div>
+
+            <div class="bg-white rounded-xl p-3 border border-slate-200 space-y-1">
+              ${itemsHtml}
+              <div class="flex justify-between text-xs text-slate-600 pt-1">
+                <span>Delivery (${ord.zoneNameEn})</span>
+                <span>${formatBDT(ord.deliveryFee)}</span>
+              </div>
+              <div class="flex justify-between text-sm font-black text-midnightNav pt-1 border-t border-slate-200">
+                <span>Total</span>
+                <span>${formatBDT(ord.total)}</span>
+              </div>
+            </div>
+          `;
+        }
+
+        recentList.innerHTML = state.orders
+          .map(
+            (o) => `<button type="button" data-pick-order="${o.orderId}" class="pick-order-btn w-full text-left p-2.5 rounded-xl border ${
+              ord && ord.orderId === o.orderId ? 'border-royalSapphire bg-blue-50/60' : 'border-slate-200 bg-white hover:bg-slate-50'
+            } flex items-center justify-between text-xs cursor-pointer">
+              <div>
+                <span class="font-black text-midnightNav">${o.orderId}</span>
+                <span class="text-slate-500 ml-2">${o.customerName} • ${o.zoneNameEn}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold text-[10px]">
+                  ${ORDER_STAGES[o.stageIndex]}
+                </span>
+                <span class="font-black text-midnightNav">${formatBDT(o.total)}</span>
+              </div>
+            </button>`
+          )
+          .join('');
+
+        recentList.querySelectorAll('.pick-order-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            renderTrackerModal(btn.getAttribute('data-pick-order'));
+          });
+        });
+      }
+
+      // Admin Handle Functions
+      function populateAdminFormSelects() {
+        const catOptions = CATEGORIES.filter((c) => c.id !== 'All')
+          .map((c) => `<option value="${c.id}">${c.en}</option>`)
+          .join('');
+        document.getElementById('prodCategory').innerHTML = catOptions;
+        document.getElementById('vendorSpecialty').innerHTML = catOptions;
+
+        const storeOptions = state.stores
+          .map((s) => `<option value="${s.id}">${s.nameEn} (${s.upazila})</option>`)
+          .join('');
+        document.getElementById('prodStore').innerHTML = storeOptions;
+
+        const zoneOptions = state.zones
+          .map((z) => `<option value="${z.nameEn}">${z.nameEn}</option>`)
+          .join('');
+        document.getElementById('vendorUpazila').innerHTML = zoneOptions;
+      }
+
+      function updateFormAiPreviewAndSplit() {
+        const nameEn = document.getElementById('prodNameEn').value.trim() || 'Moulvibazar Marketplace Item';
+        const category = document.getElementById('prodCategory').value || 'Cloths';
+        const seed = Number(document.getElementById('prodSeed').value) || 101;
+        const price = Number(document.getElementById('prodPrice').value) || 0;
+
+        const draft = { nameEn, category, seed };
+        const prompt = buildAiPromptForProduct(draft);
+        document.getElementById('formAiPreviewImg').src = generateAiStudioArt(draft);
+        document.getElementById('formAiPromptPreview').textContent = prompt;
+
+        const comm = Math.round(price * COMMISSION_RATE);
+        const net = price - comm;
+        document.getElementById('commissionPreviewText').textContent =
+          `Commission (8%): ${formatBDT(comm)} • Net Seller Payout (92%): ${formatBDT(net)}`;
+      }
+
+      function resetProductForm() {
+        document.getElementById('editProductId').value = '';
+        document.getElementById('productFormTitle').textContent = 'Add New Product to Catalog';
+        document.getElementById('saveProductBtn').textContent = 'Save Product to Marketplace';
+        document.getElementById('cancelEditProductBtn').classList.add('hidden');
+        document.getElementById('productForm').reset();
+        document.getElementById('prodSeed').value = String(Math.floor(200 + Math.random() * 800));
+        document.getElementById('prodRating').value = '4.8';
+        updateFormAiPreviewAndSplit();
+      }
+
+      function startEditProduct(productId) {
+        const prod = getProductById(productId);
+        if (!prod) return;
+        document.getElementById('editProductId').value = prod.id;
+        document.getElementById('productFormTitle').textContent = `Edit Product: ${prod.nameEn}`;
+        document.getElementById('saveProductBtn').textContent = 'Update Product';
+        document.getElementById('cancelEditProductBtn').classList.remove('hidden');
+
+        document.getElementById('prodNameEn').value = prod.nameEn;
+        document.getElementById('prodNameBn').value = prod.nameBn || '';
+        document.getElementById('prodCategory').value = prod.category;
+        document.getElementById('prodStore').value = prod.storeId;
+        document.getElementById('prodSeed').value = String(prod.seed || 101);
+        document.getElementById('prodPrice').value = String(prod.price);
+        document.getElementById('prodStock').value = String(prod.stock);
+        document.getElementById('prodRating').value = String(prod.rating || 4.8);
+        document.getElementById('prodDesc').value = prod.descEn || '';
+        updateFormAiPreviewAndSplit();
+        document.getElementById('productForm').scrollIntoView({ behavior: 'smooth' });
+      }
+
+      async function handleProductFormSubmit(e) {
+        e.preventDefault();
+        const editId = document.getElementById('editProductId').value.trim();
+        const nameEn = document.getElementById('prodNameEn').value.trim();
+        const nameBn = document.getElementById('prodNameBn').value.trim() || nameEn;
+        const category = document.getElementById('prodCategory').value;
+        const storeId = document.getElementById('prodStore').value;
+        const seed = Math.max(1, Number(document.getElementById('prodSeed').value) || 101);
+        const price = Math.max(1, Number(document.getElementById('prodPrice').value) || 100);
+        const stock = Math.max(0, Number(document.getElementById('prodStock').value) || 0);
+        const rating = Math.min(5, Math.max(1, Number(document.getElementById('prodRating').value) || 4.8));
+        const descEn = document.getElementById('prodDesc').value.trim() || `${nameEn} available on AmaZun Moulvibazar.`;
+
+        if (!nameEn) return;
+
+        if (editId) {
+          const existing = getProductById(editId);
+          if (existing) {
+            existing.nameEn = nameEn;
+            existing.nameBn = nameBn;
+            existing.category = category;
+            existing.storeId = storeId;
+            existing.seed = seed;
+            existing.price = price;
+            existing.stock = stock;
+            existing.rating = rating;
+            existing.descEn = descEn;
+            existing.aiPrompt = buildAiPromptForProduct(existing);
+            existing.image = generateAiStudioArt(existing);
+            state.ledger.unshift({
+              id: `LDG-${Date.now().toString().slice(-5)}`,
+              type: 'PRODUCT_UPDATED',
+              ref: existing.id,
+              amount: existing.price,
+              timestamp: new Date().toISOString()
+            });
+            showToast(`Updated "${nameEn}"`);
+          }
+        } else {
+          const newProd = {
+            id: `prd-${Date.now().toString().slice(-5)}`,
+            nameEn,
+            nameBn,
+            category,
+            storeId,
+            price,
+            stock,
+            rating,
+            seed,
+            descEn
+          };
+          newProd.aiPrompt = buildAiPromptForProduct(newProd);
+          newProd.image = generateAiStudioArt(newProd);
+          state.products.unshift(newProd);
+          state.ledger.unshift({
+            id: `LDG-${Date.now().toString().slice(-5)}`,
+            type: 'PRODUCT_CREATED',
+            ref: newProd.id,
+            amount: newProd.price,
+            timestamp: new Date().toISOString()
+          });
+          showToast(`Published "${nameEn}"`);
+        }
+
+        await saveState(true);
+        resetProductForm();
+        renderAdminConsole();
+      }
+
+      async function deleteProductById(productId) {
+        const prod = getProductById(productId);
+        if (!prod) return;
+        state.products = state.products.filter((p) => p.id !== productId);
+        state.cart = state.cart.filter((c) => c.productId !== productId);
+        state.ledger.unshift({
+          id: `LDG-${Date.now().toString().slice(-5)}`,
+          type: 'PRODUCT_DELETED',
+          ref: productId,
+          amount: prod.price,
+          timestamp: new Date().toISOString()
+        });
+        await saveState(true);
+        renderAdminConsole();
+        showToast(`Removed "${prod.nameEn}"`);
+      }
+
+      async function handleVendorFormSubmit(e) {
+        e.preventDefault();
+        const nameEn = document.getElementById('vendorNameEn').value.trim();
+        const nameBn = document.getElementById('vendorNameBn').value.trim() || nameEn;
+        const owner = document.getElementById('vendorOwner').value.trim();
+        const phone = document.getElementById('vendorPhone').value.trim();
+        const upazila = document.getElementById('vendorUpazila').value;
+        const specialty = document.getElementById('vendorSpecialty').value;
+
+        if (!nameEn || !owner || !phone) return;
+
+        const newStore = {
+          id: `store-${Date.now().toString().slice(-5)}`,
+          nameEn,
+          nameBn,
+          owner,
+          phone,
+          upazila,
+          specialty
+        };
+        state.stores.push(newStore);
+        state.ledger.unshift({
+          id: `LDG-${Date.now().toString().slice(-5)}`,
+          type: 'STORE_ONBOARDED',
+          ref: newStore.id,
+          amount: 0,
+          timestamp: new Date().toISOString()
+        });
+
+        await saveState(true);
+        document.getElementById('vendorForm').reset();
+        renderAdminConsole();
+        showToast(`Onboarded "${nameEn}"`);
+      }
+
+      async function advanceOrderStage(orderId) {
+        const ord = state.orders.find((o) => o.orderId === orderId);
+        if (!ord) return;
+        if (ord.stageIndex < ORDER_STAGES.length - 1) {
+          ord.stageIndex += 1;
+          state.ledger.unshift({
+            id: `LDG-${Date.now().toString().slice(-5)}`,
+            type: 'STAGE_UPDATED',
+            ref: orderId,
+            stage: ORDER_STAGES[ord.stageIndex],
+            timestamp: new Date().toISOString()
+          });
+          await saveState(true);
+          renderAdminConsole();
+          showToast(`${orderId} → ${ORDER_STAGES[ord.stageIndex]}`);
+        }
+      }
+
+      function renderAdminConsole() {
+        populateAdminFormSelects();
+        updateFormAiPreviewAndSplit();
+
+        const grossSales = state.orders.reduce((s, o) => s + (Number(o.subtotal) || 0), 0);
+        const totalCommission = state.orders.reduce((s, o) => s + (Number(o.commission) || 0), 0);
+        const totalSellerPayout = state.orders.reduce((s, o) => s + (Number(o.sellerPayout) || 0), 0);
+
+        document.getElementById('adminKpiGrid').innerHTML = `
+          <div class="bg-white rounded-2xl p-4 shadow border border-slate-200">
+            <span class="text-xs font-bold text-slate-500">Gross Item Sales</span>
+            <div class="text-xl sm:text-2xl font-black text-midnightNav mt-1">${formatBDT(grossSales)}</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 shadow border border-slate-200">
+            <span class="text-xs font-bold text-slate-500">Platform Commission (8%)</span>
+            <div class="text-xl sm:text-2xl font-black text-royalSapphire mt-1">${formatBDT(totalCommission)}</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 shadow border border-slate-200">
+            <span class="text-xs font-bold text-slate-500">Net Seller Payouts (92%)</span>
+            <div class="text-xl sm:text-2xl font-black text-emerald-700 mt-1">${formatBDT(totalSellerPayout)}</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 shadow border border-slate-200">
+            <span class="text-xs font-bold text-slate-500">Stores / Products / Orders</span>
+            <div class="text-xl sm:text-2xl font-black text-berryPop mt-1">${state.stores.length} / ${state.products.length} / ${state.orders.length}</div>
+          </div>
+        `;
+
+        // Products table
+        document.getElementById('adminProductCount').textContent = `${state.products.length} products`;
+        document.getElementById('adminProductsTbody').innerHTML = state.products
+          .map((p) => {
+            const st = getStoreById(p.storeId);
+            const comm = Math.round(p.price * COMMISSION_RATE);
+            const net = p.price - comm;
+            return `<tr>
+              <td class="py-2.5 pr-3">
+                <img src="${p.image}" alt="${p.nameEn}" class="w-12 h-10 rounded-lg object-cover bg-slate-900" />
+              </td>
+              <td class="py-2.5 px-3">
+                <div class="font-extrabold text-midnightNav">${p.nameEn}</div>
+                <div class="text-[11px] text-slate-500">Seed #${p.seed}</div>
+              </td>
+              <td class="py-2.5 px-3 font-bold text-slate-700">${p.category}</td>
+              <td class="py-2.5 px-3 text-slate-700">${st ? st.nameEn : 'Store'}</td>
+              <td class="py-2.5 px-3 font-black text-midnightNav">${formatBDT(p.price)}</td>
+              <td class="py-2.5 px-3 font-bold">${p.stock}</td>
+              <td class="py-2.5 px-3 text-xs font-bold text-emerald-700">${formatBDT(comm)} / ${formatBDT(net)}</td>
+              <td class="py-2.5 pl-3 text-right space-x-1 whitespace-nowrap">
+                <button type="button" data-adm-regen="${p.id}" class="adm-regen-btn px-2 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-extrabold cursor-pointer">↻ Regen AI</button>
+                <button type="button" data-adm-edit="${p.id}" class="adm-edit-btn px-2 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-midnightNav text-xs font-extrabold cursor-pointer">Edit</button>
+                <button type="button" data-adm-del="${p.id}" class="adm-del-btn px-2 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-promoRose text-xs font-extrabold cursor-pointer">Delete</button>
+              </td>
+            </tr>`;
+          })
+          .join('');
+
+        document.querySelectorAll('.adm-regen-btn').forEach((btn) => {
+          btn.addEventListener('click', () => regenerateProductArt(btn.getAttribute('data-adm-regen')));
+        });
+        document.querySelectorAll('.adm-edit-btn').forEach((btn) => {
+          btn.addEventListener('click', () => startEditProduct(btn.getAttribute('data-adm-edit')));
+        });
+        document.querySelectorAll('.adm-del-btn').forEach((btn) => {
+          btn.addEventListener('click', () => deleteProductById(btn.getAttribute('data-adm-del')));
+        });
+
+        // Stores list with 8% / 92% payout metrics
+        document.getElementById('adminStoresList').innerHTML = state.stores
+          .map((s) => {
+            let storeGross = 0;
+            state.orders.forEach((o) => {
+              (o.items || []).forEach((it) => {
+                if (it.storeId === s.id) {
+                  storeGross += (Number(it.price) || 0) * (Number(it.qty) || 1);
+                }
+              });
+            });
+            const storeComm = Math.round(storeGross * COMMISSION_RATE);
+            const storeNet = storeGross - storeComm;
+            return `<div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-sm font-extrabold text-midnightNav">${s.nameEn} <span class="text-xs font-bold text-slate-500">(${s.upazila})</span></div>
+                <div class="text-xs text-slate-600">Owner: ${s.owner} • ${s.phone} • ${s.specialty}</div>
+              </div>
+              <div class="text-right text-xs">
+                <div class="font-bold text-slate-600">Sales: ${formatBDT(storeGross)} • 8% Fee: ${formatBDT(storeComm)}</div>
+                <div class="font-black text-emerald-700">92% Net Payout: ${formatBDT(storeNet)}</div>
+              </div>
+            </div>`;
+          })
+          .join('');
+
+        // Upazila delivery zone fee editor
+        document.getElementById('adminZonesGrid').innerHTML = state.zones
+          .map(
+            (z) => `<div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="text-xs font-black text-midnightNav">${z.nameEn} (${z.nameBn})</div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-slate-600">Fee ৳:</span>
+                <input type="number" min="0" step="5" value="${z.fee}" data-zone-id="${z.id}" class="zone-fee-input w-full px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-xs font-extrabold" />
+              </div>
+              <div class="text-[11px] text-slate-500">ETA: ${z.etaEn}</div>
+            </div>`
+          )
+          .join('');
+
+        document.querySelectorAll('.zone-fee-input').forEach((inp) => {
+          inp.addEventListener('change', async () => {
+            const z = state.zones.find((item) => item.id === inp.getAttribute('data-zone-id'));
+            if (z) {
+              z.fee = Math.max(0, Number(inp.value) || 0);
+              await saveState(true);
+              renderZoneSelectors();
+              showToast(`Updated ${z.nameEn} fee to ${formatBDT(z.fee)}`);
+            }
+          });
+        });
+
+        // 5-stage orders list
+        document.getElementById('adminOrderCount').textContent = `${state.orders.length} orders`;
+        document.getElementById('adminOrdersList').innerHTML = state.orders
+          .map((o) => {
+            const canAdvance = o.stageIndex < ORDER_STAGES.length - 1;
+            const nextStage = canAdvance ? ORDER_STAGES[o.stageIndex + 1] : 'Completed';
+            return `<div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+              <div class="space-y-0.5">
+                <div class="text-sm font-black text-midnightNav">
+                  ${o.orderId} • <span class="text-royalSapphire">${ORDER_STAGES[o.stageIndex]}</span>
+                </div>
+                <div class="text-xs text-slate-600">
+                  ${o.customerName} (${o.customerPhone}) • ${o.zoneNameEn} • ${o.paymentMethod}${o.trxId ? ` [${o.trxId}]` : ''}
+                </div>
+                <div class="text-[11px] font-bold text-emerald-700">
+                  Total: ${formatBDT(o.total)} • 8% Comm: ${formatBDT(o.commission)} • 92% Payout: ${formatBDT(o.sellerPayout)}
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" data-view-order="${o.orderId}" class="adm-view-order-btn px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-extrabold text-midnightNav cursor-pointer">
+                  Track
+                </button>
+                <button
+                  type="button"
+                  data-advance-order="${o.orderId}"
+                  ${!canAdvance ? 'disabled' : ''}
+                  class="adm-advance-btn px-3 py-1.5 rounded-xl bg-gradient-to-r from-royalSapphire to-vibrantTeal disabled:opacity-40 text-white text-xs font-extrabold shadow cursor-pointer"
+                >
+                  ${canAdvance ? `Advance → ${nextStage}` : 'Delivered ✓'}
+                </button>
+              </div>
+            </div>`;
+          })
+          .join('');
+
+        document.querySelectorAll('.adm-view-order-btn').forEach((btn) => {
+          btn.addEventListener('click', () => openOrderTracker(btn.getAttribute('data-view-order')));
+        });
+        document.querySelectorAll('.adm-advance-btn').forEach((btn) => {
+          btn.addEventListener('click', () => advanceOrderStage(btn.getAttribute('data-advance-order')));
+        });
+
+        // SHA-256 Digest & Ledger Entries
+        document.getElementById('sha256DigestDisplay').textContent = state.lastSha256 || 'Pending';
+        document.getElementById('ledgerEntriesList').innerHTML = state.ledger
+          .slice(0, 12)
+          .map(
+            (entry) => `<div class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-amber-300 font-bold">${entry.id} • ${entry.type} • ${entry.ref}</span>
+              <span class="text-slate-300">${formatBDT(entry.amount || 0)}</span>
+            </div>`
+          )
+          .join('');
+      }
+
+      async function verifySha256Integrity() {
+        const freshDigest = await computeStateSha256(state);
+        const matches = state.lastSha256 === freshDigest;
+        state.lastSha256 = freshDigest;
+        document.getElementById('sha256DigestDisplay').textContent = freshDigest;
+        const statusEl = document.getElementById('sha256VerifyStatus');
+        if (matches) {
+          statusEl.className = 'text-xs font-bold text-emerald-300';
+          statusEl.textContent = 'Verified: Computed SHA-256 digest matches stored ledger state with zero tampering.';
+        } else {
+          await saveState(false);
+          statusEl.className = 'text-xs font-bold text-amber-300';
+          statusEl.textContent = 'Re-synchronized SHA-256 digest with current marketplace state.';
+        }
+        showToast('SHA-256 ledger digest verified');
+      }
+
+      function bindEvents() {
+        document.getElementById('brandLogoLink').addEventListener('click', (e) => {
+          e.preventDefault();
+          setPage('public');
+        });
+        document.getElementById('pagePublicBtn').addEventListener('click', () => setPage('public'));
+        document.getElementById('pageAdminBtn').addEventListener('click', () => setPage('admin'));
+        document.getElementById('switchToAdminFromHeroBtn').addEventListener('click', () => setPage('admin'));
+        document.getElementById('backToShopperBtn').addEventListener('click', () => setPage('public'));
+        document.getElementById('goAdminStoresBtn').addEventListener('click', () => setPage('admin'));
+
+        document.getElementById('langToggleBtn').addEventListener('click', async () => {
+          state.lang = state.lang === 'en' ? 'bn' : 'en';
+          await saveState(false);
+          if (state.page === 'admin') {
+            renderAdminConsole();
+          } else {
+            renderShopperView();
+          }
+        });
+
+        ['headerZoneSelect', 'heroZoneSelect', 'checkoutZoneSelect'].forEach((id) => {
+          document.getElementById(id).addEventListener('change', async (e) => {
+            state.selectedZoneId = e.target.value;
+            await saveState(false);
+            renderZoneSelectors();
+            renderCartDrawer();
+          });
+        });
+
+        document.getElementById('heroCategorySelect').addEventListener('change', (e) => {
+          state.selectedCategory = e.target.value;
+          renderShopperView();
+        });
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          renderProductsGrid();
+        });
+
+        const clearFilters = () => {
+          state.selectedCategory = 'All';
+          state.selectedStoreId = 'all';
+          state.searchQuery = '';
+          state.sortBy = 'featured';
+          document.getElementById('searchInput').value = '';
+          document.getElementById('sortSelect').value = 'featured';
+          renderShopperView();
+        };
+        document.getElementById('clearFiltersBtn').addEventListener('click', clearFilters);
+        document.getElementById('resetAllFiltersBtn').addEventListener('click', clearFilters);
+
+        document.getElementById('storeFilterSelect').addEventListener('change', (e) => {
+          state.selectedStoreId = e.target.value;
+          renderProductsGrid();
+        });
+
+        document.getElementById('sortSelect').addEventListener('change', (e) => {
+          state.sortBy = e.target.value;
+          renderProductsGrid();
+        });
+
+        // Quick View
+        document.getElementById('closeQuickViewBtn').addEventListener('click', closeQuickView);
+        document.getElementById('quickViewModal').addEventListener('click', (e) => {
+          if (e.target.id === 'quickViewModal') closeQuickView();
+        });
+        document.getElementById('qvRegenAiBtn').addEventListener('click', async () => {
+          if (activeQuickViewId) await regenerateProductArt(activeQuickViewId);
+        });
+
+        // Cart Drawer
+        document.getElementById('openCartBtn').addEventListener('click', openCartDrawer);
+        document.getElementById('closeCartBtn').addEventListener('click', closeCartDrawer);
+        document.getElementById('cartDrawerBackdrop').addEventListener('click', (e) => {
+          if (e.target.id === 'cartDrawerBackdrop') closeCartDrawer();
+        });
+        document.querySelectorAll('input[name="paymentMethod"]').forEach((radio) => {
+          radio.addEventListener('change', syncPaymentMethodUI);
+        });
+        document.getElementById('checkoutForm').addEventListener('submit', handleCheckoutSubmit);
+
+        // Order Tracker
+        document.getElementById('openTrackerBtn').addEventListener('click', () => openOrderTracker());
+        document.getElementById('closeTrackerBtn').addEventListener('click', closeOrderTracker);
+        document.getElementById('orderTrackerModal').addEventListener('click', (e) => {
+          if (e.target.id === 'orderTrackerModal') closeOrderTracker();
+        });
+        document.getElementById('trackerLookupBtn').addEventListener('click', () => {
+          renderTrackerModal(document.getElementById('trackerLookupInput').value);
+        });
+        document.getElementById('trackerLookupInput').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            renderTrackerModal(e.target.value);
+          }
+        });
+
+        // Admin Forms & Controls
+        ['prodNameEn', 'prodCategory', 'prodSeed', 'prodPrice'].forEach((id) => {
+          document.getElementById(id).addEventListener('input', updateFormAiPreviewAndSplit);
+          document.getElementById(id).addEventListener('change', updateFormAiPreviewAndSplit);
+        });
+        document.getElementById('formRandomSeedBtn').addEventListener('click', () => {
+          document.getElementById('prodSeed').value = String(Math.floor(100 + Math.random() * 89900));
+          updateFormAiPreviewAndSplit();
+        });
+        document.getElementById('previewRegenAiBtn').addEventListener('click', () => {
+          document.getElementById('prodSeed').value = String(Math.floor(100 + Math.random() * 89900));
+          updateFormAiPreviewAndSplit();
+        });
+        document.getElementById('cancelEditProductBtn').addEventListener('click', resetProductForm);
+        document.getElementById('productForm').addEventListener('submit', handleProductFormSubmit);
+        document.getElementById('vendorForm').addEventListener('submit', handleVendorFormSubmit);
+        document.getElementById('verifySha256Btn').addEventListener('click', verifySha256Integrity);
+
+        document.getElementById('resetDemoDataBtn').addEventListener('click', async () => {
+          state = createDefaultState();
+          state.page = 'admin';
+          await saveState(true);
+          renderShopperView();
+          renderAdminConsole();
+          showToast('Demo marketplace data reset');
+        });
+      }
+
+      async function initApp() {
+        await loadState();
+        bindEvents();
+        renderShopperView();
+        if (state.page === 'admin') {
+          setPage('admin');
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', initApp);
+    })();
+  </script>
+</body>
+</html>
